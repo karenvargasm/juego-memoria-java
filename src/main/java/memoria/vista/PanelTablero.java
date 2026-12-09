@@ -37,7 +37,7 @@ final class PanelTablero extends JPanel {
     /** Vuelve a dibujar todas las cartas según el estado del modelo. */
     void refrescar() {
         for (BotonCarta b : botones) {
-            b.repaint();
+            b.refrescar();
         }
     }
 
