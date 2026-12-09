@@ -1,0 +1,62 @@
+digraph arquitectura {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.5, ranksep=0.7, pad=0.3, bgcolor="white", compound=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, penwidth=1.2];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  usuario [label="Usuario", shape=oval, fillcolor="#FFF3C4", color="#B8860B"];
+
+  subgraph cluster_vista {
+    label="Vista  (paquete memoria.vista, Swing)"; style="rounded,filled"; fillcolor="#E8EEFB"; color="#2F3E75";
+    ventana [label="VentanaPrincipal", fillcolor="white", color="#2F3E75"];
+    tablero [label="PanelTablero\nBotonCarta\nDibujoSimbolo", fillcolor="white", color="#2F3E75"];
+    dialogos [label="DialogoNuevaPartida\nDialogoRanking", fillcolor="white", color="#2F3E75"];
+  }
+
+  subgraph cluster_ctrl {
+    label="Controlador  (memoria.controlador)"; style="rounded,filled"; fillcolor="#FDEBD3"; color="#C2691C";
+    ctrl [label="JuegoController\n(eventos + temporizadores)", fillcolor="white", color="#C2691C"];
+  }
+
+  subgraph cluster_modelo {
+    label="Modelo  (memoria.modelo)"; style="rounded,filled"; fillcolor="#DDF2E3"; color="#2E9E5B";
+    partida [label="PartidaMemoria\n(reglas del juego)", fillcolor="white", color="#2E9E5B"];
+    entidades [label="Tablero · Carta · Jugador\nMovimiento · Puntuacion · Nivel", fillcolor="white", color="#2E9E5B"];
+  }
+
+  subgraph cluster_est {
+    label="Estructuras de datos propias  (memoria.estructuras)"; style="rounded,filled"; fillcolor="#F3E8FA"; color="#8B4BC4";
+    pila [label="Pila", fillcolor="white", color="#8B4BC4"];
+    lista [label="ListaEnlazada", fillcolor="white", color="#8B4BC4"];
+    cola [label="ColaCircular", fillcolor="white", color="#8B4BC4"];
+    abb [label="ArbolBinarioBusqueda", fillcolor="white", color="#8B4BC4"];
+  }
+
+  subgraph cluster_alg {
+    label="Algoritmos  (memoria.algoritmos)"; style="rounded,filled"; fillcolor="#FBE3E3"; color="#B42318";
+    orden [label="Ordenamiento\n(MergeSort, QuickSort)", fillcolor="white", color="#B42318"];
+    rec [label="Recursividad\nCombinaciones · Barajado\nBusquedaRecursiva", fillcolor="white", color="#B42318"];
+  }
+
+  subgraph cluster_pers {
+    label="Persistencia  (memoria.persistencia)"; style="rounded,filled"; fillcolor="#EEEEEE"; color="#555555";
+    repo [label="RepositorioPuntuaciones\n(un ABB por nivel)", fillcolor="white", color="#555555"];
+    archivo [label="datos/puntuaciones.csv", shape=note, fillcolor="white", color="#555555"];
+  }
+
+  usuario -> ventana [label="clics / menús"];
+  ventana -> tablero [arrowhead=none];
+  ventana -> dialogos [arrowhead=none];
+  ventana -> ctrl [dir=both, label="eventos  ⇄  refrescar(partida)"];
+  ctrl -> partida [label="voltear / tick /\nocultar / pista"];
+  ventana -> partida [label="lee el estado", style=dashed];
+  partida -> entidades;
+  partida -> pila [label="selección\ntemporal"];
+  partida -> lista [label="historial,\ncartas vistas"];
+  partida -> cola [label="turnos"];
+  partida -> rec [label="mazo, pista"];
+  partida -> orden [label="clasificación"];
+  ctrl -> repo [label="registrar /\nranking"];
+  repo -> abb [label="puntuaciones"];
+  repo -> orden [label="ranking"];
+  repo -> archivo [label="leer / guardar"];
+}

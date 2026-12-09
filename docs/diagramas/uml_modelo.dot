@@ -1,0 +1,38 @@
+digraph uml_modelo {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.9, pad=0.3, bgcolor="white", splines=true];
+  node  [shape=record, style=filled, fillcolor="white", fontname="Helvetica", fontsize=9, color="#333333"];
+  edge  [fontname="Helvetica", fontsize=9, color="#333333"];
+
+  PartidaMemoria [label="{PartidaMemoria|- nivel : Nivel\l- tablero : Tablero\l- turnos : ColaCircular\<Jugador\>\l- seleccion : Pila\<Carta\>\l- historial : ListaEnlazada\<Movimiento\>\l- cartasVistas : ListaEnlazada\<Carta\>\l- estado : EstadoPartida\l- segundosTranscurridos : int\l|+ voltear(fila, columna) : ResultadoJugada\l+ ocultarSeleccion() : void\l+ tick() : void\l+ pista() : Optional\<Carta[]\>\l+ clasificacion() : Jugador[]\l+ puntuacionFinal(fecha) : Optional\<Puntuacion\>\l}", fillcolor="#DDF2E3"];
+  Tablero [label="{Tablero|- cartas : Carta[][]\l|+ generar(nivel, azar) : Tablero\l+ obtener(fila, col) : Carta\l+ filas() : int\l+ columnas() : int\l}", fillcolor="#DDF2E3"];
+  Carta [label="{Carta|- idSimbolo : int\l- volteada : boolean\l- emparejada : boolean\l|+ coincideCon(otra) : boolean\l}", fillcolor="#DDF2E3"];
+  Jugador [label="{Jugador|- nombre : String\l- pares : int\l- intentos : int\l|+ validarNombre(n) : String\l}", fillcolor="#DDF2E3"];
+  Movimiento [label="{Movimiento|- numero : int\l- jugador : String\l- fila, columna : int\l- resultado : ResultadoJugada\l}", fillcolor="#DDF2E3"];
+  Puntuacion [label="{Puntuacion|- jugador : String\l- nivel : Nivel\l- segundos, intentos : int\l- fecha : LocalDate\l|+ ORDEN_RANKING : Comparator\l+ mejorQue(otra) : boolean\l}", fillcolor="#DDF2E3"];
+  Nivel [label="{«enumeration»\nNivel|FACIL, MEDIO, DIFICIL\l|+ filas(), columnas()\l+ pares() : int\l+ segundosLimite() : int\l}", fillcolor="#DDF2E3"];
+
+  Pila [label="{Pila\<T\>|- tope : Nodo\<T\>\l|+ push(T) / pop() : T\l+ peek() : T\l}", fillcolor="#F3E8FA"];
+  ListaEnlazada [label="{ListaEnlazada\<T\>|- cabeza, cola : Nodo\<T\>\l|+ agregar(T) : void\l+ obtener(i) : T\l+ aArreglo(T[]) : T[]\l}", fillcolor="#F3E8FA"];
+  ColaCircular [label="{ColaCircular\<T\>|- datos : Object[]\l- frente, tamano : int\l|+ encolar(T) / desencolar() : T\l+ rotar() : T\l}", fillcolor="#F3E8FA"];
+  ABB [label="{ArbolBinarioBusqueda\<K,V\>|- raiz : Nodo\<K,V\>\l|+ insertar(K, V) : V\l+ buscar(K) : V\l+ enOrden() : ListaEnlazada\<V\>\l+ altura() : int\l}", fillcolor="#F3E8FA"];
+
+  Repo [label="{RepositorioPuntuaciones|- arboles : Map\<Nivel, ABB\<String,Puntuacion\>\>\l|+ cargar() : int\l+ registrar(Puntuacion) : boolean\l+ ranking(Nivel) : Puntuacion[]\l}", fillcolor="#EEEEEE"];
+  Ordenamiento [label="{«utility»\nOrdenamiento|+ mergeSort(T[], Comparator)\l+ quickSort(T[], Comparator)\l}", fillcolor="#FBE3E3"];
+  Recursion [label="{«utility»\nCombinaciones · Barajado ·\nBusquedaRecursiva|+ generar(n, k)\l+ barajar(T[], Random)\l+ buscarPareja(T[], BiPredicate)\l}", fillcolor="#FBE3E3"];
+
+  PartidaMemoria -> Tablero [dir=back, arrowtail=diamond, label="1"];
+  Tablero -> Carta [dir=back, arrowtail=diamond, label="n × m"];
+  PartidaMemoria -> Jugador [dir=back, arrowtail=diamond, label="1..2"];
+  PartidaMemoria -> Nivel [arrowhead=vee];
+  PartidaMemoria -> Pila [dir=back, arrowtail=diamond, label="seleccion"];
+  PartidaMemoria -> ListaEnlazada [dir=back, arrowtail=diamond, label="historial,\lcartasVistas"];
+  PartidaMemoria -> ColaCircular [dir=back, arrowtail=diamond, label="turnos"];
+  ListaEnlazada -> Movimiento [arrowhead=vee, style=dashed, label="contiene"];
+  PartidaMemoria -> Puntuacion [arrowhead=vee, style=dashed, label="crea"];
+  Repo -> ABB [dir=back, arrowtail=diamond, label="3 (uno por nivel)"];
+  ABB -> Puntuacion [arrowhead=vee, style=dashed, label="valores"];
+  Repo -> Ordenamiento [arrowhead=vee, style=dashed, label="usa"];
+  PartidaMemoria -> Ordenamiento [arrowhead=vee, style=dashed, label="usa"];
+  Tablero -> Recursion [arrowhead=vee, style=dashed, label="usa"];
+  PartidaMemoria -> Recursion [arrowhead=vee, style=dashed, label="pista"];
+}

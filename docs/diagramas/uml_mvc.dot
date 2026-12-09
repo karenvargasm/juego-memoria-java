@@ -1,0 +1,29 @@
+digraph uml_mvc {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.4, ranksep=0.7, pad=0.3, bgcolor="white"];
+  node  [shape=record, style=filled, fillcolor="white", fontname="Helvetica", fontsize=9, color="#333333"];
+  edge  [fontname="Helvetica", fontsize=9, color="#333333"];
+
+  Main [label="{Main|+ main(String[]) : void\l}", fillcolor="#EEEEEE"];
+  Ventana [label="{VentanaPrincipal «JFrame»|- panelTablero : PanelTablero\l- modeloHistorial : DefaultListModel\l|+ mostrarPartida(PartidaMemoria)\l+ refrescar(PartidaMemoria)\l+ resaltarCartas(Carta[], boolean)\l+ pedirNuevaPartida() : ConfiguracionPartida\l+ mostrarRanking(repo, nivel)\l}", fillcolor="#E8EEFB"];
+  PanelTablero [label="{PanelTablero «JPanel»|- botones : List\<BotonCarta\>\l|+ refrescar()\l+ habilitar(boolean)\l+ resaltar(Carta[], boolean)\l}", fillcolor="#E8EEFB"];
+  BotonCarta [label="{BotonCarta «JButton»|- carta : Carta\l- resaltada : boolean\l|# paintComponent(Graphics)\l}", fillcolor="#E8EEFB"];
+  Dibujo [label="{DibujoSimbolo|+ dibujar(g2, idSimbolo, x, y, lado)\l}", fillcolor="#E8EEFB"];
+  DNP [label="{DialogoNuevaPartida «JDialog»|+ pedir() : ConfiguracionPartida\l}", fillcolor="#E8EEFB"];
+  DR [label="{DialogoRanking «JDialog»|}", fillcolor="#E8EEFB"];
+  Ctrl [label="{JuegoController|- partida : PartidaMemoria\l- reloj, pausaOcultar, finPista : Timer\l|+ iniciar(boolean)\l+ nuevaPartida()\l+ elegirCarta(fila, columna)\l+ pedirPista()\l+ mostrarRanking()\l}", fillcolor="#FDEBD3"];
+  Partida [label="{PartidaMemoria «modelo»|...\l}", fillcolor="#DDF2E3"];
+  Repo [label="{RepositorioPuntuaciones|...\l}", fillcolor="#EEEEEE"];
+
+  Main -> Ctrl [arrowhead=vee, style=dashed, label="crea"];
+  Ctrl -> Ventana [dir=back, arrowtail=diamond, label="vista"];
+  Ventana -> Ctrl [arrowhead=vee, label="eventos"];
+  Ventana -> PanelTablero [dir=back, arrowtail=diamond];
+  PanelTablero -> BotonCarta [dir=back, arrowtail=diamond, label="n × m"];
+  BotonCarta -> Dibujo [arrowhead=vee, style=dashed];
+  Ventana -> DNP [arrowhead=vee, style=dashed, label="crea"];
+  Ventana -> DR [arrowhead=vee, style=dashed, label="crea"];
+  Ctrl -> Partida [arrowhead=vee, label="modifica"];
+  Ventana -> Partida [arrowhead=vee, style=dashed, label="lee"];
+  Ctrl -> Repo [arrowhead=vee, label="usa"];
+  DR -> Repo [arrowhead=vee, style=dashed, label="lee"];
+}

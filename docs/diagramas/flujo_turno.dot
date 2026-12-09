@@ -1,0 +1,35 @@
+digraph flujo {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.45, ranksep=0.45, pad=0.3, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fillcolor="#E8EEFB", color="#2F3E75", fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  inicio [label="Jugador pulsa una carta", shape=oval, fillcolor="#FFF3C4", color="#B8860B"];
+  valida [label="¿Movimiento válido?\n(partida activa, sin cartas por ocultar,\ncarta no volteada ni emparejada)", shape=diamond, fillcolor="#FDEBD3", color="#C2691C"];
+  error [label="MovimientoInvalidoException\n→ mensaje en la barra de estado", fillcolor="#FBE3E3", color="#B42318"];
+  voltea [label="Voltear carta · push en la Pila\nRegistrar en Lista (historial / vistas)"];
+  primera [label="¿Es la primera carta\ndel intento?", shape=diamond, fillcolor="#FDEBD3", color="#C2691C"];
+  espera [label="Esperar la segunda carta", fillcolor="#DDF2E3", color="#2E9E5B"];
+  evalua [label="intentos++ · pop de las 2 cartas\n¿mismo símbolo?", shape=diamond, fillcolor="#FDEBD3", color="#C2691C"];
+  acierto [label="Marcar emparejadas · pares++\nEl mismo jugador conserva el turno", fillcolor="#DDF2E3", color="#2E9E5B"];
+  gana [label="¿Todas las parejas?", shape=diamond, fillcolor="#FDEBD3", color="#C2691C"];
+  fin [label="GANADA → registrar puntuación\n(ABB + MergeSort)", fillcolor="#F3E8FA", color="#8B4BC4"];
+  fallo [label="Devolver cartas a la Pila\nEstado ESPERANDO_OCULTAR\n(pausa 0,9 s)"];
+  oculta [label="Ocultar las cartas (pop)\nrotar() la Cola circular → siguiente turno"];
+  sigue [label="Continuar jugando", shape=oval, fillcolor="#FFF3C4", color="#B8860B"];
+
+  inicio -> valida;
+  valida -> error [label="no"];
+  valida -> voltea [label="sí"];
+  voltea -> primera;
+  primera -> espera [label="sí"];
+  primera -> evalua [label="no"];
+  evalua -> acierto [label="sí"];
+  evalua -> fallo [label="no"];
+  acierto -> gana;
+  gana -> fin [label="sí"];
+  gana -> sigue [label="no"];
+  fallo -> oculta;
+  oculta -> sigue;
+  espera -> sigue;
+  error -> sigue;
+}
