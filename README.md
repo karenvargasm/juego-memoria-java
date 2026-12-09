@@ -78,8 +78,7 @@ java -Dfile.encoding=UTF-8 -jar dist/MemoriaEstructuras.jar
 
 ## Capturas
 
-Las imágenes se generan con la interfaz real y datos de ejemplo. La función Pista y el formulario de dos jugadores se
-muestran en las siguientes capturas:
+Las siguientes capturas muestran la interfaz, las modalidades de juego y las funciones principales:
 
 | Bienvenida | Configuración individual | Configuración de dos jugadores |
 |---|---|---|
@@ -92,22 +91,6 @@ muestran en las siguientes capturas:
 | Partida ganada | Ranking |
 |---|---|
 | ![Partida ganada](docs/img/05_partida_ganada.png) | ![Ranking](docs/img/06_ranking.png) |
-
-Para regenerar las capturas en Windows desde la raíz del proyecto:
-
-```powershell
-java.exe -cp "out\test" memoria.vista.CapturaPantallas "docs\img"
-```
-
-Si prefieres usar `debugjava` y PowerShell indica que bloqueó `debugjava.ps1`, permite scripts solo en la terminal actual
-antes de ejecutarlo:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-```
-
-Este ajuste temporal desaparece al cerrar esa sesión de PowerShell; no es necesario cambiar la política permanente del
-sistema.
 
 ## Arquitectura
 
@@ -162,8 +145,7 @@ uso de la pila. El ABB no se autoequilibra; la pantalla de ranking muestra su al
 
 En Windows, `ejecutar_pruebas.bat`; en Linux/macOS, `./ejecutar_pruebas.sh`. El ejecutor propio informa **52 pruebas
 automáticas** de estructuras, algoritmos, reglas, persistencia y entradas inválidas. También existe una prueba de humo
-del controlador con temporizadores reales (`memoria.vista.PruebaHumoControlador`), además de la utilidad
-`memoria.vista.CapturaPantallas` para generar las imágenes de documentación.
+del controlador con temporizadores reales (`memoria.vista.PruebaHumoControlador`).
 
 La aplicación valida nombres y movimientos, y presenta errores de persistencia sin ocultarlos. Las filas dañadas del CSV
 se ignoran durante la carga y se contabilizan; los errores de lectura o escritura se notifican al usuario.
