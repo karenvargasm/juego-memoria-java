@@ -51,7 +51,9 @@ usa cinco estructuras implementadas desde cero —matriz, pila, lista enlazada, 
 búsqueda (ABB)—, dos algoritmos de ordenamiento (MergeSort y QuickSort) y cuatro algoritmos recursivos (generación de
 combinaciones, barajado Fisher-Yates, búsqueda de parejas y operaciones del ABB). La arquitectura sigue el patrón
 Modelo-Vista-Controlador y está organizada por paquetes. El sistema ofrece tres niveles, tiempo límite, contador de
-intentos, modo de uno o dos jugadores, función de pista y ranking persistente. Se verificó con 52 pruebas automáticas
+intentos, modo de uno o dos jugadores, función de pista y ranking persistente. La interfaz incluye una pantalla de
+bienvenida, una paleta visual unificada, animación de giro y un formulario que muestra los campos de nombres según el
+modo elegido; la pista revela temporalmente una pareja ya conocida sin alterar el estado del modelo. Se verificó con 52 pruebas automáticas
 que pasan correctamente, una prueba de humo de la interfaz y la ejecución real con capturas de pantalla. Como
 resultado, se obtuvo una aplicación funcional, modular y documentada, con análisis de complejidad de cada algoritmo, que
 cumple los requisitos de la asignatura.</p>
@@ -120,7 +122,7 @@ entrada <i>n</i> en el peor caso, ignorando constantes. Las clases habituales so
   <li>Aplicación de escritorio en Java 11+ con Swing, sin dependencias externas.</li>
   <li>Tres niveles: Fácil (3×4 = 6 parejas, 90 s), Medio (4×4 = 8 parejas, 120 s) y Difícil (4×6 = 12 parejas, 180 s).</li>
   <li>Modo de uno o dos jugadores, contador de intentos, tiempo limitado, pista y ranking persistente.</li>
-  <li>Fuera de alcance: juego en red, sonido y animaciones de volteo.</li>
+  <li>Fuera de alcance: juego en red y sonido. La interfaz sí incluye una animación visual de giro de cartas.</li>
 </ul>
 <h2>5.2 Reglas del juego</h2>
 <ol>
@@ -129,11 +131,18 @@ entrada <i>n</i> en el peor caso, ignorando constantes. Las clases habituales so
   <li>Si son distintas, se ocultan tras una breve pausa y el turno pasa al siguiente jugador (en modo de dos jugadores).</li>
   <li>Se gana al encontrar todas las parejas antes de que termine el tiempo; si se agota, la partida se pierde.</li>
   <li>En modo de dos jugadores gana quien tenga más parejas (empate si son iguales).</li>
-  <li>El botón «Pista» resalta una pareja ya vista y suma un intento.</li>
+  <li>El botón «Pista» revela temporalmente una pareja que el jugador ya había visto; la ayuda dura aproximadamente 1,6 s y suma un intento, sin cambiar el estado de las cartas en el modelo.</li>
   <li>El ranking de cada nivel ordena por menor tiempo y, a igualdad, por menos intentos.</li>
 </ol>
 <h2>5.3 Flujo de un turno</h2>
 <figure><img src="../img/flujo_turno.png" style="max-height:560px"><figcaption>Figura 1. Diagrama de flujo de un turno.</figcaption></figure>
+<h2>5.4 Ejecución del proyecto</h2>
+<p>Se requiere un JDK 11 o superior, que incluya <code>java</code>, <code>javac</code> y <code>jar</code>. No se requieren
+bibliotecas externas ni un IDE. En Windows, desde la raíz del proyecto, se ejecuta <code>ejecutar.bat</code>; el script
+compila con <code>compilar.bat</code> si todavía no existe <code>dist\MemoriaEstructuras.jar</code> y luego inicia el juego.
+También se puede ejecutar <code>compilar.bat</code> para regenerar el JAR o <code>ejecutar_pruebas.bat</code> para correr
+las pruebas. En Linux y macOS se usan los scripts equivalentes <code>ejecutar.sh</code>, <code>compilar.sh</code> y
+<code>ejecutar_pruebas.sh</code>. El punto de entrada es <code>memoria.Main</code>.</p>
 
 <h1 class="salto">6. Arquitectura y diseño del sistema</h1>
 <h2>6.1 Patrón de diseño</h2>
@@ -147,7 +156,7 @@ avanza mediante <code>tick()</code> invocado cada segundo, por lo que la lógica
 <tr><th>Paquete</th><th>Contenido</th></tr>
 <tr><td><code>memoria</code></td><td><code>Main</code>: punto de entrada.</td></tr>
 <tr><td><code>memoria.modelo</code></td><td><code>PartidaMemoria</code>, <code>Tablero</code>, <code>Carta</code>, <code>Jugador</code>, <code>Movimiento</code>, <code>Puntuacion</code>, <code>Nivel</code>, <code>Simbolo</code>, enumeraciones y excepción de movimiento inválido.</td></tr>
-<tr><td><code>memoria.vista</code></td><td>Interfaz Swing: ventana, tablero, botones de carta, diálogos y dibujo de símbolos.</td></tr>
+<tr><td><code>memoria.vista</code></td><td>Interfaz Swing: <code>VentanaPrincipal</code>, <code>PanelTablero</code>, <code>BotonCarta</code>, <code>DialogoNuevaPartida</code>, <code>DialogoRanking</code>, componentes reutilizables (<code>BotonAccion</code>, <code>PanelRedondeado</code>), paleta <code>Tema</code> y dibujo de símbolos.</td></tr>
 <tr><td><code>memoria.controlador</code></td><td><code>JuegoController</code>.</td></tr>
 <tr><td><code>memoria.estructuras</code></td><td><code>Pila</code>, <code>ListaEnlazada</code>, <code>ColaCircular</code>, <code>ArbolBinarioBusqueda</code>.</td></tr>
 <tr><td><code>memoria.algoritmos</code></td><td><code>Ordenamiento</code>, <code>Combinaciones</code>, <code>Barajado</code>, <code>BusquedaRecursiva</code>.</td></tr>
@@ -261,28 +270,38 @@ el nivel, por lo que es imperceptible para el usuario.</p>
 
 <h1 class="salto">10. Interfaz de usuario</h1>
 <h2>10.1 Descripción</h2>
-<p>La interfaz está construida con <b>Java Swing</b>. La ventana principal tiene una barra de menú (Juego / Ayuda), una barra
-superior con los botones «Nuevo juego», «Pista» y «Ranking», el tablero de cartas al centro, un panel lateral con el
-tiempo restante, intentos, parejas, jugadores y el historial de movimientos, y una barra de estado con mensajes. Las cartas se
-dibujan con Java2D (6 formas × 3 colores = 18 símbolos distintos, sin archivos de imagen): azul oscuro con «?» al estar
-ocultas, blancas con borde ámbar al voltearse y verdes al formar pareja. El jugador en turno se marca con «▶». Hay atajos de
-teclado (Ctrl+N, Ctrl+H, Ctrl+R) y las cartas se pueden activar con el teclado.</p>
+<p>La interfaz está construida con <b>Java Swing</b> y Java2D. La aplicación inicia en una pantalla de bienvenida desde la
+que se puede comenzar una partida; la barra superior ofrece «Nuevo juego», «Pista» y «Ranking». Durante la partida, el
+tablero ocupa el centro y un panel lateral presenta el tiempo, nivel, intentos, parejas encontradas, jugadores y el
+historial de movimientos. La barra inferior comunica el estado y los mensajes de ayuda. La paleta índigo/violeta,
+superficies redondeadas, tipografía y botones mantienen un estilo uniforme.</p>
+<p>Las cartas se dibujan con Java2D (6 formas × 3 colores = 18 símbolos distintos, sin archivos de imagen). El reverso
+incluye un motivo de estrella; al revelarse muestran el símbolo y, al emparejarse, usan un fondo verde. El volteo simula
+un giro horizontal de aproximadamente 260 ms; el símbolo cambia en el punto medio de la animación. Esta transición es
+solo visual y el modelo continúa siendo la fuente del estado real de las cartas. La pista destaca temporalmente una
+pareja previamente conocida con fondo cálido y una etiqueta «PISTA»; después de unos 1,6 s vuelve a ocultarla. Si no se
+conoce todavía una pareja, la barra de estado informa que primero hay que descubrir más cartas.</p>
+<p>El diálogo de configuración adapta sus campos al modo seleccionado: «Tu nombre» para un jugador, y «Jugador 1» y
+«Jugador 2» para dos jugadores. Los atajos son Ctrl+N, Ctrl+H y Ctrl+R en Windows/Linux (la tecla equivalente del
+sistema en macOS); las cartas y controles también pueden activarse con el teclado.</p>
 <h2>10.2 Capturas de pantalla</h2>
 <div class="grid2">
-<figure><img src="../img/00_bienvenida.png"><figcaption>Figura 5. Pantalla de inicio.</figcaption></figure>
-<figure><img src="../img/01_nuevo_juego.png"><figcaption>Figura 6. Diálogo «Nuevo juego» (validación de nombres).</figcaption></figure>
+<figure><img src="../img/00_bienvenida.png"><figcaption>Figura 5. Pantalla de bienvenida con acceso para comenzar una partida.</figcaption></figure>
+<figure><img src="../img/01_nuevo_juego_individual.png"><figcaption>Figura 6. Configuración de una partida individual: se muestra un solo campo de nombre.</figcaption></figure>
 </div>
-<figure><img src="../img/02_partida_en_curso.png"><figcaption>Figura 7. Partida en curso (nivel Medio, un jugador): parejas encontradas, una carta volteada e historial.</figcaption></figure>
-<figure><img src="../img/03_pista.png"><figcaption>Figura 8. Función «Pista»: se resaltan dos cartas ya vistas que forman pareja.</figcaption></figure>
-<figure><img src="../img/04_dos_jugadores.png"><figcaption>Figura 9. Modo de dos jugadores: marcador por jugador y turno activo.</figcaption></figure>
-<figure><img src="../img/05_partida_ganada.png"><figcaption>Figura 10. Partida ganada (nivel Difícil): todas las parejas descubiertas.</figcaption></figure>
-<figure><img src="../img/06_ranking.png" style="max-width:75%"><figcaption>Figura 11. Ranking del nivel Medio (datos de ejemplo) con la altura del ABB.</figcaption></figure>
+<figure><img src="../img/01_nuevo_juego.png" style="max-width:85%"><figcaption>Figura 7. Configuración para dos jugadores: aparecen los campos de ambos participantes.</figcaption></figure>
+<figure><img src="../img/02_partida_en_curso.png"><figcaption>Figura 8. Partida en curso (nivel Medio, un jugador): parejas encontradas, cartas y panel de estado.</figcaption></figure>
+<figure><img src="../img/03_pista.png"><figcaption>Figura 9. Función «Pista»: se revela temporalmente y se identifica una pareja ya conocida.</figcaption></figure>
+<figure><img src="../img/04_dos_jugadores.png"><figcaption>Figura 10. Modo de dos jugadores: marcador por jugador y turno activo.</figcaption></figure>
+<figure><img src="../img/05_partida_ganada.png"><figcaption>Figura 11. Partida ganada (nivel Difícil): todas las parejas descubiertas.</figcaption></figure>
+<figure><img src="../img/06_ranking.png" style="max-width:75%"><figcaption>Figura 12. Ranking del nivel Medio (datos de ejemplo) con la altura del ABB.</figcaption></figure>
 <h2>10.3 Flujo de interacción</h2>
 <ol>
-  <li>El usuario abre el juego y se muestra el diálogo «Nuevo juego».</li>
-  <li>Elige modo, nombres y nivel; el sistema valida los datos y muestra el error en el propio diálogo si algo es inválido.</li>
+  <li>Al abrir el juego se muestra la bienvenida. El usuario pulsa «Comenzar partida» o «Nuevo juego» para abrir la configuración.</li>
+  <li>Elige el modo; el formulario adapta la cantidad y las etiquetas de los campos, y luego selecciona el nivel. El sistema valida los datos y muestra el error en el propio diálogo si algo es inválido.</li>
   <li>Se genera el tablero y empieza a correr el tiempo. El usuario pulsa cartas; la barra de estado indica qué hacer.</li>
-  <li>Si el intento falla, las cartas se ocultan solas tras 0,9 s y pasa el turno.</li>
+  <li>Las cartas se voltean con una transición breve. Si el intento falla, las cartas se ocultan tras 0,9 s y pasa el turno.</li>
+  <li>La pista, si está disponible, revela durante 1,6 s una pareja ya vista y consume un intento; el modelo mantiene las cartas sin descubrir.</li>
   <li>Al ganar o agotarse el tiempo aparece un mensaje con el resultado y, en caso de victoria, la posición en el ranking.</li>
 </ol>
 
@@ -300,7 +319,8 @@ teclado (Ctrl+N, Ctrl+H, Ctrl+R) y las cartas se pueden activar con el teclado.<
 <h1>12. Resultados y discusión</h1>
 <h2>12.1 Funcionamiento final</h2>
 <p>El sistema cumple todas las funcionalidades planteadas: tres niveles, tiempo límite, contador de intentos, modo de dos
-jugadores, pista y ranking persistente. Las 52 pruebas automáticas pasan y cubren las cinco estructuras (incluidos casos límite como
+jugadores, pista y ranking persistente. La interfaz renovada incluye pantalla de bienvenida, controles visuales coherentes,
+animación de giro y formulario adaptable por modo; estas mejoras no trasladan reglas del juego a la vista. Las 52 pruebas automáticas pasan y cubren las cinco estructuras (incluidos casos límite como
 pila vacía, cola llena y vuelta circular), los algoritmos (comparados contra la ordenación de referencia de Java en cientos
 de arreglos aleatorios, estabilidad de MergeSort, cantidad de combinaciones frente a C(n,k)), las reglas del juego (aciertos, fallos, turnos, victoria,
 tiempo agotado, empate, movimientos inválidos) y la persistencia (guardar/cargar, líneas dañadas, error de escritura). Una prueba de humo con
@@ -318,7 +338,7 @@ los temporizadores reales confirmó que el reloj avanza y que las cartas distint
   <li>El ranking sólo registra a quien gana (y, en dos jugadores, al ganador único); no hay clasificación de partidas perdidas.</li>
   <li>El tiempo se mide con ticks de un segundo, por lo que su resolución es de un segundo.</li>
   <li>La generación de combinaciones produce todas las opciones para elegir una; es sencilla y clara, pero sería más económico calcular directamente la combinación elegida.</li>
-  <li>No hay animación de volteo ni sonido.</li>
+  <li>La animación de volteo es una transición visual sencilla, no una animación 3D; no hay sonido.</li>
 </ul>
 <h2>12.4 Comparación con lo esperado</h2>
 <p>Se esperaba aplicar al menos tres estructuras, un ordenamiento y un algoritmo recursivo; se implementaron cinco estructuras, dos ordenamientos y
@@ -331,12 +351,12 @@ limitado, contador de intentos, dos jugadores y ranking), todas fueron implement
   <li><b>Qué se aprendió sobre estructuras de datos.</b> La estructura correcta simplifica el código: la pila expresa la selección temporal, la cola circular elimina la lógica manual de turnos y el ABB evita recorrer todo el ranking. También se comprobó que cada estructura tiene un costo (el ABB sin balanceo, la lista sin acceso directo) que hay que conocer para elegir bien.</li>
   <li><b>Recursividad.</b> Identificar el caso base y el caso recursivo es lo que garantiza que el algoritmo termine; además se midió su costo en pila (por ejemplo, la búsqueda de parejas es O(c²) en pila, aceptable porque c ≤ 24).</li>
   <li><b>Importancia de la eficiencia.</b> El análisis Big-O permitió justificar decisiones: MergeSort para el ranking (estable y predecible), QuickSort para listas pequeñas (in-place) y un ABB para consultas por jugador.</li>
-  <li><b>Diseño y pruebas.</b> Separar el modelo de la interfaz (MVC) permitió probar las reglas del juego sin abrir ventanas.</li>
+  <li><b>Diseño y pruebas.</b> Separar el modelo de la interfaz (MVC) permitió probar las reglas del juego sin abrir ventanas. La pista es temporal y visual, y el modelo conserva la responsabilidad sobre el estado de las cartas.</li>
 </ul>
 
 <h1>14. Trabajo futuro</h1>
 <ul>
-  <li><b>Posibles mejoras:</b> animación de volteo, sonidos, temas de cartas con imágenes, opción de jugar contra la computadora y deshacer el último intento.</li>
+  <li><b>Posibles mejoras:</b> incorporar sonidos, temas de cartas con imágenes, opción de jugar contra la computadora y deshacer el último intento.</li>
   <li><b>Nuevas estructuras:</b> reemplazar el ABB por un árbol AVL o rojinegro para garantizar O(log n); usar una tabla hash para indexar jugadores y un montículo (<i>heap</i>) para obtener el «top N» del ranking.</li>
   <li><b>Escalabilidad:</b> almacenar puntuaciones en una base de datos (SQLite) y ofrecer un ranking en línea; permitir tableros personalizados de mayor tamaño (requiere más símbolos y revisar el algoritmo de combinaciones).</li>
 </ul>

@@ -73,6 +73,12 @@ public final class CapturaPantallas {
             d.pack();
             capturar(d.getRootPane(), "01_nuevo_juego");
         });
+        SwingUtilities.invokeAndWait(() -> {
+            DialogoNuevaPartida d = new DialogoNuevaPartida(ventana);
+            d.prepararVista(false, "Ana", "", Nivel.MEDIO);
+            d.pack();
+            capturar(d.getRootPane(), "01_nuevo_juego_individual");
+        });
 
         // 2. Partida en curso (1 jugador, nivel medio)
         SwingUtilities.invokeAndWait(() -> {
@@ -94,8 +100,8 @@ public final class CapturaPantallas {
             ventana.setSize(1000, 680);
             ventana.validate();
             c.vista().refrescar(p);
-            capturar(ventana.getRootPane(), "02_partida_en_curso");
         });
+        capturarDespuesDeAnimacion(ventana.getRootPane(), "02_partida_en_curso");
 
         // 3. Pista: se descubre la gemela de una carta ya vista y se pide ayuda
         SwingUtilities.invokeAndWait(() -> {
@@ -105,8 +111,8 @@ public final class CapturaPantallas {
             p.ocultarSeleccion();
             c.vista().refrescar(p);
             c.pedirPista();
-            capturar(ventana.getRootPane(), "03_pista");
         });
+        capturarDespuesDeAnimacion(ventana.getRootPane(), "03_pista");
 
         // 4. Dos jugadores
         SwingUtilities.invokeAndWait(() -> {
@@ -125,8 +131,8 @@ public final class CapturaPantallas {
                 p.tick();
             }
             c.vista().refrescar(p);
-            capturar(ventana.getRootPane(), "04_dos_jugadores");
         });
+        capturarDespuesDeAnimacion(ventana.getRootPane(), "04_dos_jugadores");
 
         // 5. Partida ganada (todas las parejas encontradas)
         SwingUtilities.invokeAndWait(() -> {
@@ -145,8 +151,8 @@ public final class CapturaPantallas {
             }
             c.vista().refrescar(p);
             c.vista().setMensaje("¡Partida terminada!");
-            capturar(ventana.getRootPane(), "05_partida_ganada");
         });
+        capturarDespuesDeAnimacion(ventana.getRootPane(), "05_partida_ganada");
 
         // 6. Ranking
         SwingUtilities.invokeAndWait(() -> {
@@ -198,5 +204,10 @@ public final class CapturaPantallas {
         } catch (java.io.IOException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    private static void capturarDespuesDeAnimacion(Component componente, String nombre) throws Exception {
+        Thread.sleep(350);
+        SwingUtilities.invokeAndWait(() -> capturar(componente, nombre));
     }
 }

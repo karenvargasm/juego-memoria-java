@@ -1,131 +1,191 @@
-# Juego de Memoria — Proyecto Final de Estructuras de Datos (SIS-211)
+# Juego de Memoria — Proyecto Final de Estructuras de Datos
 
-Juego de memoria (*Memory Game*) en **Java 11+ con Swing**. El jugador debe encontrar todas las parejas de cartas
-iguales antes de que se agote el tiempo. El proyecto está pensado para demostrar el uso correcto de estructuras de
-datos, ordenamiento y recursividad; **todas las estructuras y algoritmos están implementados desde cero** (no se usan
-`Stack`, `LinkedList`, `TreeMap`, `Arrays.sort`, etc. en el código del juego).
+Aplicación de escritorio de memoria desarrollada en **Java 11+ y Swing** para la asignatura SIS-211. El objetivo es
+encontrar todas las parejas antes de que se agote el tiempo. El proyecto aplica cinco estructuras de datos propias,
+dos algoritmos de ordenamiento, recursividad y el patrón Modelo-Vista-Controlador (MVC).
 
-![Partida en curso](docs/img/02_partida_en_curso.png)
+## Funcionalidades
 
-## Características
-
-- 3 niveles: **Fácil** (3×4, 90 s), **Medio** (4×4, 120 s) y **Difícil** (4×6, 180 s), con **tiempo limitado**.
-- **Contador de intentos** y de parejas encontradas, historial de movimientos en pantalla.
-- Modo **1 jugador** o **2 jugadores** (turnos alternados; quien acierta conserva el turno).
-- Botón **Pista**: resalta una pareja que ya se ha visto (cuesta un intento).
-- **Ranking de puntuaciones** por nivel (menor tiempo y, a igualdad, menos intentos), guardado en `datos/puntuaciones.csv`.
-- Manejo de errores: nombres inválidos, movimientos no permitidos, archivo de puntuaciones dañado o no escribible.
+- **Tres niveles:** Fácil (3×4, 6 parejas, 90 s), Medio (4×4, 8 parejas, 120 s) y Difícil (4×6, 12 parejas, 180 s).
+- **Uno o dos jugadores:** los turnos alternan al fallar; quien encuentra una pareja conserva el turno. En modo individual
+  se solicita un solo nombre; en modo de dos jugadores aparecen los dos campos.
+- **Pista:** revela durante aproximadamente 1,6 s una pareja que el jugador ya había visto. La pista suma un intento y
+  no cambia el estado de las cartas en el modelo. Si aún no se conoce una pareja, el juego indica que hay que descubrir
+  más cartas.
+- **Interfaz Swing:** pantalla de bienvenida, paleta visual unificada, panel de estadísticas e historial, botones
+  reutilizables y animación de giro horizontal de 260 ms en las cartas.
+- **Ranking persistente:** se guarda en `datos/puntuaciones.csv`, separado por nivel y ordenado por tiempo y, en caso de
+  empate, por intentos. Solo se conserva la mejor marca de cada jugador por nivel.
+- **Atajos:** `Ctrl+N` para un juego nuevo, `Ctrl+H` para pedir una pista y `Ctrl+R` para abrir el ranking (la tecla de
+  sistema equivalente se usa en macOS).
+- **Sin dependencias externas:** las estructuras y algoritmos requeridos para el proyecto se implementaron en el código;
+  Swing y Java2D forman parte del JDK.
 
 ## Requisitos
 
-| Dependencia | Versión |
-|-------------|---------|
-| JDK (javac, jar, java) | 11 o superior (probado con 21) |
-| Librerías externas | **Ninguna** |
+- JDK 11 o superior, con `java`, `javac` y `jar` disponibles en `PATH`.
+- Windows, Linux o macOS con entorno gráfico para jugar.
+- No se utiliza Maven, Gradle ni bibliotecas externas.
 
-## Cómo compilar y ejecutar
+Comprueba el JDK desde una terminal:
 
-**Linux / macOS**
-
-```bash
-./compilar.sh      # genera dist/MemoriaEstructuras.jar
-./ejecutar.sh      # compila si hace falta y abre el juego
-./ejecutar_pruebas.sh   # compila y ejecuta las pruebas automáticas
+```text
+java -version
+javac -version
 ```
 
-**Windows**
+## Compilar, ejecutar y probar
+
+Abre una terminal en la carpeta raíz del repositorio.
+
+### Windows
 
 ```bat
-compilar.bat
 ejecutar.bat
+compilar.bat
 ejecutar_pruebas.bat
 ```
 
-**Sin scripts** (cualquier sistema):
+`ejecutar.bat` compila el proyecto automáticamente si todavía no existe `dist\MemoriaEstructuras.jar` y luego abre el
+juego. También puedes hacer doble clic en el archivo. Los scripts cambian a la carpeta del proyecto antes de ejecutarse,
+por lo que no es necesario modificar el código ni configurar un IDE.
+
+### Linux y macOS
 
 ```bash
-mkdir -p out && javac --release 11 -encoding UTF-8 -d out $(find src/main -name '*.java')
-java -cp out memoria.Main
+./ejecutar.sh
+./compilar.sh
+./ejecutar_pruebas.sh
 ```
 
-También se puede abrir la carpeta en IntelliJ IDEA, NetBeans o Eclipse como proyecto Java con `src/main/java` como
-carpeta de fuentes y `src/test/java` como carpeta de pruebas.
+Los scripts de compilación producen `dist/MemoriaEstructuras.jar`; los de ejecución lo inician con la codificación
+UTF-8. Para lanzar el JAR manualmente:
 
-## Ejemplos de uso
+```bash
+java -Dfile.encoding=UTF-8 -jar dist/MemoriaEstructuras.jar
+```
 
-1. Al abrir el juego aparece el diálogo **Nuevo juego**: elige 1 o 2 jugadores, escribe los nombres y el nivel.
-2. Pulsa dos cartas por turno. Si coinciden quedan descubiertas (verde) y sigues jugando; si no, se ocultan y pasa
-   el turno.
-3. Usa **Pista** (Ctrl+H) para ver una pareja ya vista, **Ranking** (Ctrl+R) para consultar las mejores marcas y
-   **Nuevo juego** (Ctrl+N) para reiniciar.
-4. Al ganar, tu tiempo e intentos se guardan en el ranking si mejoran tu marca anterior en ese nivel.
+## Cómo jugar
 
-| Nuevo juego | Dos jugadores | Pista | Ranking |
-|---|---|---|---|
-| ![](docs/img/01_nuevo_juego.png) | ![](docs/img/04_dos_jugadores.png) | ![](docs/img/03_pista.png) | ![](docs/img/06_ranking.png) |
+1. Al iniciar se muestra la bienvenida. Pulsa **Comenzar partida** o **Nuevo juego**.
+2. Elige el modo y el nivel. En modo individual escribe tu nombre en un único campo; en modo de dos jugadores completa
+   los campos de ambos jugadores. Los nombres deben ser válidos y distintos.
+3. Voltea dos cartas por intento. Si coinciden, quedan descubiertas y conservas el turno; si no, se ocultan después de
+   una pausa y, en modo de dos jugadores, el turno pasa al oponente.
+4. Usa **Pista** para consultar una pareja conocida. La ayuda cuesta un intento; el tiempo continúa avanzando.
+5. Encuentra todas las parejas antes de que el reloj llegue a cero. En dos jugadores gana quien consigue más parejas.
+6. El ranking registra victorias cuando la puntuación mejora la marca personal de ese jugador en el nivel.
 
-## Estructuras de datos utilizadas (todas propias)
+## Capturas
 
-| Estructura | Clase | Dónde se usa | Por qué |
-|---|---|---|---|
-| **Matriz** (arreglo 2D) | `Tablero` (`Carta[][]`) | Distribución de las cartas | Acceso directo O(1) por fila y columna |
-| **Pila** | `Pila<T>` | Cartas seleccionadas temporalmente (máx. 2) | Se apilan al voltear y se desapilan al evaluar el intento (LIFO) |
-| **Lista enlazada** | `ListaEnlazada<T>` | Historial de movimientos y cartas ya vistas | Inserción al final O(1) sin tamaño fijo |
-| **Cola circular** | `ColaCircular<T>` | Turnos de los jugadores | `rotar()` pasa el turno en O(1) sin mover elementos |
-| **Árbol binario de búsqueda** | `ArbolBinarioBusqueda<K,V>` | Puntuaciones por jugador (un árbol por nivel) | Buscar/actualizar el récord de un jugador en O(h) |
+Las imágenes se generan con la interfaz real y datos de ejemplo. La función Pista y el formulario de dos jugadores se
+muestran en las siguientes capturas:
 
-## Algoritmos
+| Bienvenida | Configuración individual | Configuración de dos jugadores |
+|---|---|---|
+| ![Pantalla de bienvenida](docs/img/00_bienvenida.png) | ![Formulario con un campo para jugar solo](docs/img/01_nuevo_juego_individual.png) | ![Formulario con dos campos de jugadores](docs/img/01_nuevo_juego.png) |
 
-| Tipo | Algoritmo | Clase | Uso | Tiempo | Espacio |
-|---|---|---|---|---|---|
-| Ordenamiento | **MergeSort** (estable) | `Ordenamiento.mergeSort` | Ranking por tiempo e intentos | O(n log n) | O(n) |
-| Ordenamiento | **QuickSort** (mediana de 3) | `Ordenamiento.quickSort` | Clasificación de jugadores por parejas | O(n log n) prom. / O(n²) peor | O(log n) |
-| Recursividad | Generación de combinaciones (backtracking) | `Combinaciones.generar` | Elegir qué símbolos usa cada partida | O(C(n,k)·k) | O(C(n,k)·k) |
-| Recursividad | Fisher-Yates recursivo | `Barajado.barajar` | Barajar las cartas | O(n) | O(n) |
-| Recursividad | Búsqueda recursiva de parejas | `BusquedaRecursiva.buscarPareja` | Botón «Pista» | O(n²) | O(n²) pila |
-| Recursividad | Inserción, búsqueda, recorrido en orden y altura del ABB | `ArbolBinarioBusqueda` | Ranking | O(h) / O(n) | O(h) |
+| Partida en curso | Pista | Partida de dos jugadores |
+|---|---|---|
+| ![Partida en curso](docs/img/02_partida_en_curso.png) | ![Pista temporal](docs/img/03_pista.png) | ![Modo de dos jugadores](docs/img/04_dos_jugadores.png) |
+
+| Partida ganada | Ranking |
+|---|---|
+| ![Partida ganada](docs/img/05_partida_ganada.png) | ![Ranking](docs/img/06_ranking.png) |
+
+Para regenerar las capturas en Windows desde la raíz del proyecto:
+
+```powershell
+java.exe -cp "out\test" memoria.vista.CapturaPantallas "docs\img"
+```
+
+Si prefieres usar `debugjava` y PowerShell indica que bloqueó `debugjava.ps1`, permite scripts solo en la terminal actual
+antes de ejecutarlo:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+```
+
+Este ajuste temporal desaparece al cerrar esa sesión de PowerShell; no es necesario cambiar la política permanente del
+sistema.
 
 ## Arquitectura
 
-Patrón **MVC** con paquetes separados por responsabilidad (`src/main/java/memoria/`):
+El programa separa las reglas del juego de la interfaz mediante MVC:
 
-```
+- **Modelo:** estado de partida, cartas, tablero, jugadores, puntuaciones y niveles.
+- **Vista:** ventana Swing, tablero, animación de cartas, diálogos y elementos visuales reutilizables.
+- **Controlador:** recibe acciones de la interfaz, actualiza el modelo y coordina los temporizadores.
+
+```text
 memoria
-├── Main.java                  Punto de entrada
-├── controlador/               JuegoController (eventos y temporizadores)
-├── modelo/                    PartidaMemoria, Tablero, Carta, Jugador, Movimiento, Puntuacion, Nivel, ...
-├── vista/                     VentanaPrincipal, PanelTablero, BotonCarta, diálogos (Swing)
-├── estructuras/               Pila, ListaEnlazada, ColaCircular, ArbolBinarioBusqueda
-├── algoritmos/                Ordenamiento, Combinaciones, Barajado, BusquedaRecursiva
-└── persistencia/              RepositorioPuntuaciones (CSV)
+├── Main.java
+├── controlador/     JuegoController
+├── modelo/          PartidaMemoria, Tablero, Carta, Jugador, Puntuacion, Nivel, ...
+├── vista/           VentanaPrincipal, PanelTablero, BotonCarta, diálogos, Tema, ...
+├── estructuras/     Pila, ListaEnlazada, ColaCircular, ArbolBinarioBusqueda
+├── algoritmos/      Ordenamiento, Combinaciones, Barajado, BusquedaRecursiva
+└── persistencia/    RepositorioPuntuaciones, PersistenciaException
 ```
 
-![Arquitectura](docs/img/arquitectura.png)
+Diagramas: [arquitectura](docs/img/arquitectura.png), [clases MVC](docs/img/uml_mvc.png), [clases del modelo](docs/img/uml_modelo.png)
+y [flujo de un turno](docs/img/flujo_turno.png). Los archivos fuente Graphviz están en [`docs/diagramas/`](docs/diagramas/).
 
-Más diagramas: [diagrama de clases del modelo](docs/img/uml_modelo.png), [diagrama de clases MVC](docs/img/uml_mvc.png)
-y [flujo de un turno](docs/img/flujo_turno.png). Los fuentes `.dot` (Graphviz) están en `docs/diagramas/`.
+## Estructuras de datos
 
-## Pruebas
+Las implementaciones se encuentran en `memoria.estructuras`; la matriz es un arreglo bidimensional encapsulado en
+`Tablero`.
 
-`./ejecutar_pruebas.sh` ejecuta **52 pruebas automáticas** sin librerías externas (estructuras, algoritmos, reglas del
-juego, persistencia y manejo de errores). Además hay una prueba de humo de la interfaz con temporizadores reales
-(`xvfb-run -a java -cp out/test memoria.vista.PruebaHumoControlador` en Linux sin pantalla) y la herramienta
-`memoria.vista.CapturaPantallas` que generó las capturas de `docs/img/`.
+| Estructura | Clase | Aplicación | Costo relevante |
+|---|---|---|---|
+| Matriz | `Carta[][]` en `Tablero` | Ubicar las cartas por fila y columna | Acceso O(1); espacio O(filas × columnas) |
+| Pila | `Pila<T>` | Cartas seleccionadas durante el intento actual | `push`, `pop` y `peek`: O(1) |
+| Lista enlazada | `ListaEnlazada<T>` | Historial, cartas vistas y resultados de recorridos | Agregar al final O(1); buscar o acceder por índice O(n) |
+| Cola circular | `ColaCircular<T>` | Turnos de jugadores | Encolar, desencolar y rotar: O(1) |
+| Árbol binario de búsqueda | `ArbolBinarioBusqueda<K,V>` | Mejor puntuación por jugador y por nivel | Búsqueda/inserción O(h); puede llegar a O(n) al no estar balanceado |
 
-## Informe
+## Algoritmos y recursividad
 
-El informe del proyecto está en [`Informe_Juego_de_Memoria.pdf`](Informe_Juego_de_Memoria.pdf) (su fuente editable es `docs/informe/informe.html`).
+| Algoritmo | Uso | Complejidad |
+|---|---|---|
+| MergeSort estable | Ordenar el ranking por tiempo, intentos y nombre | Tiempo O(n log n); espacio O(n) |
+| QuickSort, pivote mediana de tres | Clasificar jugadores por parejas e intentos | Promedio O(n log n), peor O(n²); pila O(log n) por recursión sobre la partición menor |
+| Generación de combinaciones (backtracking) | Seleccionar símbolos de la partida | O(C(n,k)·k), más el espacio del resultado |
+| Fisher–Yates recursivo | Barajar las cartas | O(n) tiempo y O(n) pila |
+| Búsqueda recursiva de pareja | Encontrar una pareja conocida para la pista | O(c²) tiempo y hasta O(c²) pila |
+| Operaciones recursivas del ABB | Insertar, buscar, recorrido en orden y altura | O(h) para buscar/insertar; O(n) para recorrer |
+
+En QuickSort se recurre únicamente sobre la partición más pequeña y se procesa la otra iterativamente para limitar el
+uso de la pila. El ABB no se autoequilibra; la pantalla de ranking muestra su altura para hacer visible esa propiedad.
+
+## Pruebas y manejo de errores
+
+En Windows, `ejecutar_pruebas.bat`; en Linux/macOS, `./ejecutar_pruebas.sh`. El ejecutor propio informa **52 pruebas
+automáticas** de estructuras, algoritmos, reglas, persistencia y entradas inválidas. También existe una prueba de humo
+del controlador con temporizadores reales (`memoria.vista.PruebaHumoControlador`), además de la utilidad
+`memoria.vista.CapturaPantallas` para generar las imágenes de documentación.
+
+La aplicación valida nombres y movimientos, y presenta errores de persistencia sin ocultarlos. Las filas dañadas del CSV
+se ignoran durante la carga y se contabilizan; los errores de lectura o escritura se notifican al usuario.
+
+## Informe y documentos
+
+- Informe final: [PDF](Informe_Juego_de_Memoria.pdf).
+- Fuente editable del informe: [`docs/informe/informe.html`](docs/informe/informe.html).
+- Diagramas en formato fuente: [`docs/diagramas/`](docs/diagramas/).
 
 ## Estructura del repositorio
 
-```
+```text
 .
-├── src/main/java/memoria/...   Código fuente (por paquetes)
-├── src/test/java/memoria/...   Pruebas
-├── docs/img/                   Capturas y diagramas (PNG)
-├── docs/diagramas/             Fuentes Graphviz (.dot)
-├── docs/informe/               Fuente HTML del informe
-├── datos/                      Archivo de puntuaciones (se crea al ganar)
-├── Informe_Juego_de_Memoria.pdf Informe final
-└── compilar|ejecutar|ejecutar_pruebas (.sh / .bat)
+├── src/main/java/memoria/       Código de producción
+├── src/test/java/memoria/       Pruebas y generador de capturas
+├── docs/img/                    Capturas y diagramas PNG
+├── docs/diagramas/              Diagramas Graphviz (.dot)
+├── docs/informe/                Fuente HTML del informe
+├── datos/                       Puntuaciones (se crea al guardar una marca)
+├── dist/                        JAR generado al compilar
+├── compilar.*                   Scripts de compilación
+├── ejecutar.*                   Scripts de ejecución
+└── ejecutar_pruebas.*           Scripts de pruebas
 ```
