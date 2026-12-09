@@ -16,6 +16,8 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Component;
+import java.awt.Color;
 
 import memoria.modelo.Nivel;
 import memoria.modelo.Puntuacion;
@@ -32,12 +34,14 @@ public final class DialogoRanking extends JDialog {
 
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.setFont(Tema.NEGRITA);
+        pestanas.setBackground(Tema.PANEL);
+        pestanas.setForeground(Tema.TINTA);
         for (Nivel nivel : Nivel.values()) {
             pestanas.addTab(nivel.etiqueta(), crearPestana(repositorio, nivel));
         }
         pestanas.setSelectedIndex(nivelInicial.ordinal());
 
-        JButton cerrar = new JButton("Cerrar");
+        JButton cerrar = new BotonAccion("Cerrar", BotonAccion.Variante.PRINCIPAL);
         cerrar.addActionListener(e -> dispose());
         JPanel pie = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         pie.setOpaque(false);
@@ -72,15 +76,24 @@ public final class DialogoRanking extends JDialog {
                     p.fecha()});
         }
         JTable tabla = new JTable(modelo);
-        tabla.setRowHeight(26);
+        tabla.setRowHeight(32);
         tabla.setFont(Tema.NORMAL);
+        tabla.setForeground(Tema.TINTA);
+        tabla.setBackground(Tema.PANEL);
+        tabla.setSelectionBackground(Tema.ACENTO_CLARO);
+        tabla.setSelectionForeground(Tema.TINTA);
+        tabla.setShowVerticalLines(false);
+        tabla.setShowHorizontalLines(true);
+        tabla.setGridColor(Tema.BORDE);
+        tabla.setIntercellSpacing(new Dimension(0, 1));
         tabla.getTableHeader().setFont(Tema.NEGRITA);
+        tabla.getTableHeader().setBackground(Tema.REVERSO);
+        tabla.getTableHeader().setForeground(Color.WHITE);
+        tabla.getTableHeader().setBorder(BorderFactory.createEmptyBorder(7, 4, 7, 4));
         tabla.setFillsViewportHeight(true);
         tabla.setShowGrid(false);
-        DefaultTableCellRenderer centro = new DefaultTableCellRenderer();
-        centro.setHorizontalAlignment(SwingConstants.CENTER);
-        for (int c : new int[] {0, 2, 3, 4}) {
-            tabla.getColumnModel().getColumn(c).setCellRenderer(centro);
+        for (int c = 0; c < columnas.length; c++) {
+            tabla.getColumnModel().getColumn(c).setCellRenderer(new CeldaRanking(c != 1));
         }
         tabla.getColumnModel().getColumn(0).setMaxWidth(50);
 
@@ -91,11 +104,33 @@ public final class DialogoRanking extends JDialog {
         JLabel pie = new JLabel(detalle);
         pie.setFont(Tema.PEQUENA);
         pie.setForeground(Tema.TINTA_SUAVE);
-        pie.setBorder(BorderFactory.createEmptyBorder(6, 4, 0, 0));
+        pie.setBorder(BorderFactory.createEmptyBorder(9, 4, 2, 0));
 
-        JPanel panel = new JPanel(new BorderLayout());
+        JPanel panel = new JPanel(new BorderLayout(0, 8));
+        panel.setBackground(Tema.PANEL);
         panel.add(new JScrollPane(tabla), BorderLayout.CENTER);
         panel.add(pie, BorderLayout.SOUTH);
         return panel;
+    }
+
+    private static final class CeldaRanking extends DefaultTableCellRenderer {
+        private static final long serialVersionUID = 1L;
+        private final boolean centrada;
+
+        private CeldaRanking(boolean centrada) {
+            this.centrada = centrada;
+            setOpaque(true);
+            setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+        }
+
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected,
+                boolean focus, int row, int column) {
+            super.getTableCellRendererComponent(table, value, selected, focus, row, column);
+            setHorizontalAlignment(centrada ? SwingConstants.CENTER : SwingConstants.LEFT);
+            setForeground(Tema.TINTA);
+            setBackground(selected ? Tema.ACENTO_CLARO : (row % 2 == 0 ? Tema.PANEL : Tema.FONDO));
+            return this;
+        }
     }
 }
