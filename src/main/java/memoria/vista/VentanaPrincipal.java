@@ -6,11 +6,17 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GridLayout;
+import java.awt.RenderingHints;
 import java.awt.event.KeyEvent;
+import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -53,16 +59,17 @@ public class VentanaPrincipal extends JFrame {
     private final JPanel zonaCentral = new JPanel(pantallas);
     private final JPanel contenedorTablero = new JPanel(new BorderLayout());
     private PanelTablero panelTablero;
+    private JPanel panelLateral;
 
     private final JLabel etiquetaTiempo = new JLabel("--:--", SwingConstants.CENTER);
     private final JLabel etiquetaNivel = new JLabel(" ", SwingConstants.CENTER);
-    private final JLabel etiquetaIntentos = new JLabel("Intentos: 0");
-    private final JLabel etiquetaPares = new JLabel("Parejas: 0 / 0");
+    private final JLabel etiquetaIntentos = new JLabel("0", SwingConstants.CENTER);
+    private final JLabel etiquetaPares = new JLabel("0 / 0", SwingConstants.CENTER);
     private final JPanel panelJugadores = new JPanel();
     private final DefaultListModel<String> modeloHistorial = new DefaultListModel<>();
     private final JList<String> listaHistorial = new JList<>(modeloHistorial);
     private final JLabel barraEstado = new JLabel(" ");
-    private final JButton botonPista = new JButton("Pista");
+    private final JButton botonPista = new BotonAccion("Pista", BotonAccion.Variante.CABECERA);
 
     public VentanaPrincipal(JuegoController controlador) {
         super("Memoria — Estructuras de Datos");
@@ -79,18 +86,22 @@ public class VentanaPrincipal extends JFrame {
         contenedorTablero.setOpaque(false);
         zonaCentral.add(contenedorTablero, PANTALLA_TABLERO);
         raiz.add(zonaCentral, BorderLayout.CENTER);
-        raiz.add(crearPanelLateral(), BorderLayout.EAST);
+        panelLateral = crearPanelLateral();
+        panelLateral.setVisible(false);
+        raiz.add(panelLateral, BorderLayout.EAST);
 
         barraEstado.setFont(Tema.NORMAL);
-        barraEstado.setForeground(Tema.TINTA);
+        barraEstado.setForeground(Tema.TINTA_SUAVE);
+        barraEstado.setOpaque(true);
+        barraEstado.setBackground(Tema.PANEL);
         barraEstado.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, Tema.BORDE),
-                BorderFactory.createEmptyBorder(8, 16, 8, 16)));
+                BorderFactory.createEmptyBorder(10, 20, 10, 20)));
         raiz.add(barraEstado, BorderLayout.SOUTH);
 
         setContentPane(raiz);
-        setMinimumSize(new Dimension(900, 620));
-        setSize(1000, 680);
+        setMinimumSize(new Dimension(980, 650));
+        setSize(1120, 740);
         setLocationRelativeTo(null);
         botonPista.setEnabled(false);
     }
@@ -101,7 +112,11 @@ public class VentanaPrincipal extends JFrame {
 
     private JMenuBar crearMenu() {
         JMenuBar barra = new JMenuBar();
+        barra.setBackground(Tema.PANEL);
+        barra.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Tema.BORDE));
         JMenu juego = new JMenu("Juego");
+        juego.setFont(Tema.NORMAL);
+        juego.setForeground(Tema.TINTA);
         juego.setMnemonic(KeyEvent.VK_J);
         juego.add(elemento("Nuevo juego", KeyEvent.VK_N, e -> controlador.nuevaPartida()));
         juego.add(elemento("Pista", KeyEvent.VK_H, e -> controlador.pedirPista()));
@@ -111,6 +126,8 @@ public class VentanaPrincipal extends JFrame {
         barra.add(juego);
 
         JMenu ayuda = new JMenu("Ayuda");
+        ayuda.setFont(Tema.NORMAL);
+        ayuda.setForeground(Tema.TINTA);
         ayuda.setMnemonic(KeyEvent.VK_A);
         JMenuItem comoJugar = new JMenuItem("Cómo jugar");
         comoJugar.addActionListener(e -> mostrarInfo("Cómo jugar",
@@ -138,21 +155,31 @@ public class VentanaPrincipal extends JFrame {
     }
 
     private JPanel crearBarraSuperior() {
-        JPanel barra = new JPanel(new BorderLayout());
+        JPanel barra = new JPanel(new BorderLayout(24, 0));
         barra.setBackground(Tema.REVERSO);
-        barra.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
+        barra.setBorder(BorderFactory.createEmptyBorder(13, 22, 13, 22));
 
-        JLabel titulo = new JLabel("Juego de Memoria");
-        titulo.setFont(Tema.TITULO);
+        JPanel marca = new JPanel();
+        marca.setOpaque(false);
+        marca.setLayout(new BoxLayout(marca, BoxLayout.Y_AXIS));
+        JLabel subtitulo = new JLabel("JUEGO DE PAREJAS  ·  SIS-211");
+        subtitulo.setFont(Tema.PEQUENA.deriveFont(java.awt.Font.BOLD, 10f));
+        subtitulo.setForeground(new Color(0xC5C1F0));
+        JLabel titulo = new JLabel("Memoria");
+        titulo.setFont(Tema.TITULO.deriveFont(21f));
         titulo.setForeground(Color.WHITE);
-        barra.add(titulo, BorderLayout.WEST);
+        marca.add(subtitulo);
+        marca.add(Box.createVerticalStrut(2));
+        marca.add(titulo);
+        barra.add(marca, BorderLayout.WEST);
 
         JPanel botones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         botones.setOpaque(false);
-        JButton nuevo = new JButton("Nuevo juego");
+        JButton nuevo = new BotonAccion("Nuevo juego", BotonAccion.Variante.PRINCIPAL);
         nuevo.addActionListener(e -> controlador.nuevaPartida());
+        botonPista.setToolTipText("Revela brevemente una pareja que ya descubriste.");
         botonPista.addActionListener(e -> controlador.pedirPista());
-        JButton ranking = new JButton("Ranking");
+        JButton ranking = new BotonAccion("Ranking", BotonAccion.Variante.CABECERA);
         ranking.addActionListener(e -> controlador.mostrarRanking());
         botones.add(nuevo);
         botones.add(botonPista);
