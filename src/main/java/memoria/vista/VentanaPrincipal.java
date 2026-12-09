@@ -189,23 +189,71 @@ public class VentanaPrincipal extends JFrame {
     }
 
     private JPanel crearBienvenida() {
-        JPanel panel = new JPanel();
-        panel.setOpaque(false);
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.add(Box.createVerticalGlue());
-        JLabel t = new JLabel("¿Qué tan buena es tu memoria?");
-        t.setFont(Tema.GRANDE);
-        t.setForeground(Tema.TINTA);
-        t.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel s = new JLabel("Pulsa «Nuevo juego» (Ctrl+N) para empezar.");
-        s.setFont(Tema.NORMAL);
-        s.setForeground(Tema.TINTA_SUAVE);
-        s.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panel.add(t);
-        panel.add(Box.createVerticalStrut(10));
-        panel.add(s);
-        panel.add(Box.createVerticalGlue());
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(Tema.FONDO);
+        panel.setBorder(BorderFactory.createEmptyBorder(24, 26, 24, 26));
+
+        PanelRedondeado tarjeta = new PanelRedondeado(new BorderLayout(18, 0), Tema.PANEL, 26, true);
+        tarjeta.setBorder(BorderFactory.createEmptyBorder(30, 30, 28, 22));
+
+        JPanel texto = new JPanel();
+        texto.setOpaque(false);
+        texto.setLayout(new BoxLayout(texto, BoxLayout.Y_AXIS));
+        JLabel categoria = new JLabel("UN MOMENTO PARA DESPEJAR LA MENTE");
+        categoria.setFont(Tema.PEQUENA.deriveFont(java.awt.Font.BOLD, 10f));
+        categoria.setForeground(Tema.ACENTO_OSCURO);
+        categoria.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel titulo = new JLabel("<html>Encuentra las parejas.<br>Despierta tu memoria.</html>");
+        titulo.setFont(Tema.GRANDE.deriveFont(31f));
+        titulo.setForeground(Tema.TINTA);
+        titulo.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel descripcion = new JLabel("<html>Observa, recuerda y encuentra cada pareja.<br>"
+                + "Elige un nivel y juega a tu propio ritmo.</html>");
+        descripcion.setFont(Tema.NORMAL);
+        descripcion.setForeground(Tema.TINTA_SUAVE);
+        descripcion.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JButton comenzar = new BotonAccion("Comenzar partida", BotonAccion.Variante.PRINCIPAL);
+        comenzar.addActionListener(e -> controlador.nuevaPartida());
+        comenzar.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        texto.add(Box.createVerticalGlue());
+        texto.add(categoria);
+        texto.add(Box.createVerticalStrut(18));
+        texto.add(titulo);
+        texto.add(Box.createVerticalStrut(12));
+        texto.add(descripcion);
+        texto.add(Box.createVerticalStrut(22));
+        texto.add(comenzar);
+        texto.add(Box.createVerticalStrut(22));
+        texto.add(crearEtiquetasCaracteristicas());
+        texto.add(Box.createVerticalGlue());
+
+        tarjeta.add(texto, BorderLayout.CENTER);
+        tarjeta.add(new IlustracionCartas(), BorderLayout.EAST);
+        panel.add(tarjeta, BorderLayout.CENTER);
         return panel;
+    }
+
+    private JPanel crearEtiquetasCaracteristicas() {
+        JPanel etiquetas = new JPanel(new FlowLayout(FlowLayout.LEFT, 7, 0));
+        etiquetas.setOpaque(false);
+        etiquetas.add(crearEtiqueta("3 niveles"));
+        etiquetas.add(crearEtiqueta("1 o 2 jugadores"));
+        etiquetas.add(crearEtiqueta("Ranking"));
+        etiquetas.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return etiquetas;
+    }
+
+    private JLabel crearEtiqueta(String texto) {
+        JLabel etiqueta = new JLabel(texto);
+        etiqueta.setFont(Tema.PEQUENA);
+        etiqueta.setForeground(Tema.TINTA_SUAVE);
+        etiqueta.setOpaque(true);
+        etiqueta.setBackground(Tema.FONDO);
+        etiqueta.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Tema.BORDE, 1, true),
+                BorderFactory.createEmptyBorder(5, 9, 5, 9)));
+        return etiqueta;
     }
 
     private JPanel crearPanelLateral() {
@@ -214,46 +262,154 @@ public class VentanaPrincipal extends JFrame {
         lateral.setBackground(Tema.PANEL);
         lateral.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 1, 0, 0, Tema.BORDE),
-                BorderFactory.createEmptyBorder(16, 16, 16, 16)));
-        lateral.setPreferredSize(new Dimension(300, 0));
+                BorderFactory.createEmptyBorder(18, 18, 18, 18)));
+        lateral.setPreferredSize(new Dimension(310, 0));
 
-        etiquetaTiempo.setFont(Tema.GRANDE.deriveFont(40f));
+        JLabel tituloPanel = new JLabel("TU PARTIDA");
+        tituloPanel.setFont(Tema.PEQUENA.deriveFont(java.awt.Font.BOLD, 10f));
+        tituloPanel.setForeground(Tema.TINTA_SUAVE);
+        tituloPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        PanelRedondeado tarjetaTiempo = new PanelRedondeado(new BorderLayout(0, 3), Tema.ACENTO_CLARO, 18, false);
+        tarjetaTiempo.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
+        JLabel tituloTiempo = new JLabel("TIEMPO RESTANTE", SwingConstants.CENTER);
+        tituloTiempo.setFont(Tema.PEQUENA.deriveFont(java.awt.Font.BOLD, 10f));
+        tituloTiempo.setForeground(Tema.ACENTO_OSCURO);
+        etiquetaTiempo.setFont(Tema.GRANDE.deriveFont(38f));
         etiquetaTiempo.setForeground(Tema.TINTA);
-        etiquetaTiempo.setAlignmentX(Component.LEFT_ALIGNMENT);
-        etiquetaTiempo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
+        etiquetaTiempo.setAlignmentX(Component.CENTER_ALIGNMENT);
         etiquetaNivel.setFont(Tema.PEQUENA);
         etiquetaNivel.setForeground(Tema.TINTA_SUAVE);
-        etiquetaNivel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
-        etiquetaNivel.setAlignmentX(Component.LEFT_ALIGNMENT);
-        etiquetaIntentos.setFont(Tema.NEGRITA);
-        etiquetaPares.setFont(Tema.NEGRITA);
+        tarjetaTiempo.add(tituloTiempo, BorderLayout.NORTH);
+        tarjetaTiempo.add(etiquetaTiempo, BorderLayout.CENTER);
+        tarjetaTiempo.add(etiquetaNivel, BorderLayout.SOUTH);
+        tarjetaTiempo.setAlignmentX(Component.LEFT_ALIGNMENT);
+        tarjetaTiempo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 104));
 
-        panelJugadores.setLayout(new java.awt.GridLayout(0, 1, 0, 2));
+        etiquetaIntentos.setFont(Tema.GRANDE.deriveFont(21f));
+        etiquetaIntentos.setForeground(Tema.TINTA);
+        etiquetaPares.setFont(Tema.GRANDE.deriveFont(21f));
+        etiquetaPares.setForeground(Tema.ACENTO_OSCURO);
+        JPanel estadisticas = new JPanel(new GridLayout(1, 2, 8, 0));
+        estadisticas.setOpaque(false);
+        estadisticas.add(crearTarjetaEstadistica("INTENTOS", etiquetaIntentos));
+        estadisticas.add(crearTarjetaEstadistica("PAREJAS", etiquetaPares));
+        estadisticas.setAlignmentX(Component.LEFT_ALIGNMENT);
+        estadisticas.setMaximumSize(new Dimension(Integer.MAX_VALUE, 74));
+
+        panelJugadores.setLayout(new BoxLayout(panelJugadores, BoxLayout.Y_AXIS));
         panelJugadores.setOpaque(false);
+        panelJugadores.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel tituloHistorial = new JLabel("Historial de movimientos");
-        tituloHistorial.setFont(Tema.NEGRITA);
+        JLabel tituloJugadores = crearTituloSeccion("JUGADORES");
+        JLabel tituloHistorial = crearTituloSeccion("MOVIMIENTOS");
 
-        listaHistorial.setFont(Tema.PEQUENA);
-        listaHistorial.setVisibleRowCount(10);
+        listaHistorial.setFont(Tema.PEQUENA.deriveFont(12f));
+        listaHistorial.setVisibleRowCount(12);
         listaHistorial.setFocusable(false);
+        listaHistorial.setBackground(Tema.FONDO);
+        listaHistorial.setFixedCellHeight(25);
+        listaHistorial.setBorder(BorderFactory.createEmptyBorder(3, 5, 3, 5));
+        listaHistorial.setCellRenderer(new DefaultListCellRenderer() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                    boolean selected, boolean focus) {
+                JLabel celda = (JLabel) super.getListCellRendererComponent(list, value, index, selected, focus);
+                celda.setForeground(Tema.TINTA);
+                celda.setBackground(selected ? Tema.ACENTO_CLARO : (index % 2 == 0 ? Tema.PANEL : Tema.FONDO));
+                celda.setBorder(BorderFactory.createEmptyBorder(3, 6, 3, 6));
+                return celda;
+            }
+        });
         JScrollPane scroll = new JScrollPane(listaHistorial, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.setAlignmentX(Component.LEFT_ALIGNMENT);
+        scroll.setBorder(BorderFactory.createLineBorder(Tema.BORDE));
+        scroll.getViewport().setBackground(Tema.FONDO);
 
-        lateral.add(etiquetaTiempo);
-        lateral.add(etiquetaNivel);
+        lateral.add(tituloPanel);
         lateral.add(Box.createVerticalStrut(12));
-        lateral.add(alinear(etiquetaIntentos));
-        lateral.add(Box.createVerticalStrut(4));
-        lateral.add(alinear(etiquetaPares));
+        lateral.add(tarjetaTiempo);
         lateral.add(Box.createVerticalStrut(12));
-        lateral.add(alinear(panelJugadores));
-        lateral.add(Box.createVerticalStrut(12));
-        lateral.add(alinear(tituloHistorial));
+        lateral.add(estadisticas);
+        lateral.add(Box.createVerticalStrut(18));
+        lateral.add(tituloJugadores);
         lateral.add(Box.createVerticalStrut(6));
+        lateral.add(alinear(panelJugadores));
+        lateral.add(Box.createVerticalStrut(18));
+        lateral.add(tituloHistorial);
+        lateral.add(Box.createVerticalStrut(7));
         lateral.add(scroll);
         return lateral;
+    }
+
+    private JPanel crearTarjetaEstadistica(String titulo, JLabel valor) {
+        PanelRedondeado tarjeta = new PanelRedondeado(new BorderLayout(0, 3), Tema.FONDO, 15, false);
+        tarjeta.setBorder(BorderFactory.createEmptyBorder(8, 5, 7, 5));
+        JLabel etiqueta = new JLabel(titulo, SwingConstants.CENTER);
+        etiqueta.setFont(Tema.PEQUENA.deriveFont(java.awt.Font.BOLD, 9f));
+        etiqueta.setForeground(Tema.TINTA_SUAVE);
+        tarjeta.add(etiqueta, BorderLayout.NORTH);
+        tarjeta.add(valor, BorderLayout.CENTER);
+        tarjeta.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return tarjeta;
+    }
+
+    private JLabel crearTituloSeccion(String texto) {
+        JLabel etiqueta = new JLabel(texto);
+        etiqueta.setFont(Tema.PEQUENA.deriveFont(java.awt.Font.BOLD, 10f));
+        etiqueta.setForeground(Tema.TINTA_SUAVE);
+        etiqueta.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return etiqueta;
+    }
+
+    private static final class IlustracionCartas extends JPanel {
+        private static final long serialVersionUID = 1L;
+
+        private IlustracionCartas() {
+            setOpaque(false);
+            setPreferredSize(new Dimension(250, 210));
+            setMinimumSize(new Dimension(190, 170));
+            getAccessibleContext().setAccessibleName("Ilustración decorativa de cartas de memoria");
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            pintarCarta(g2, 10, 49, 88, 124, -0.16, false, 0);
+            pintarCarta(g2, 79, 20, 96, 136, 0.02, true, 7);
+            pintarCarta(g2, 156, 48, 86, 122, 0.15, true, 12);
+            g2.dispose();
+        }
+
+        private void pintarCarta(Graphics2D g2, int x, int y, int ancho, int alto,
+                double angulo, boolean descubierta, int simbolo) {
+            Graphics2D carta = (Graphics2D) g2.create();
+            carta.rotate(angulo, x + ancho / 2.0, y + alto / 2.0);
+            RoundRectangle2D forma = new RoundRectangle2D.Double(x + 2, y + 4, ancho, alto, 18, 18);
+            carta.setColor(new Color(Tema.SOMBRA.getRed(), Tema.SOMBRA.getGreen(), Tema.SOMBRA.getBlue(), 28));
+            carta.fill(forma);
+            forma = new RoundRectangle2D.Double(x, y, ancho, alto, 18, 18);
+            carta.setColor(descubierta ? Tema.TARJETA_FONDO : Tema.REVERSO);
+            carta.fill(forma);
+            carta.setColor(descubierta ? Tema.BORDE : Tema.REVERSO_CLARO);
+            carta.draw(forma);
+            if (descubierta) {
+                double lado = Math.min(ancho, alto) * 0.62;
+                DibujoSimbolo.dibujar(carta, simbolo, x + (ancho - lado) / 2.0, y + (alto - lado) / 2.0, lado);
+            } else {
+                carta.setColor(new Color(255, 255, 255, 205));
+                carta.setFont(Tema.GRANDE.deriveFont(34f));
+                String estrella = "✦";
+                int textoAncho = carta.getFontMetrics().stringWidth(estrella);
+                carta.drawString(estrella, x + (ancho - textoAncho) / 2, y + alto / 2 + 11);
+            }
+            carta.dispose();
+        }
     }
 
     private static <T extends Component> T alinear(T componente) {
