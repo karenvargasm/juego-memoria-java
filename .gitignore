@@ -1,0 +1,9 @@
+out/
+dist/
+datos/puntuaciones.csv
+datos/*.tmp
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
