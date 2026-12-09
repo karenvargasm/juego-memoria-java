@@ -114,7 +114,7 @@ juego, persistencia y manejo de errores). Además hay una prueba de humo de la i
 
 ## Informe
 
-El informe del proyecto está en [`informe.pdf`](informe.pdf) (su fuente editable es `docs/informe/informe.html`).
+El informe del proyecto está en [`Informe_Juego_de_Memoria.pdf`](Informe_Juego_de_Memoria.pdf) (su fuente editable es `docs/informe/informe.html`).
 
 ## Estructura del repositorio
 
@@ -126,6 +126,6 @@ El informe del proyecto está en [`informe.pdf`](informe.pdf) (su fuente editabl
 ├── docs/diagramas/             Fuentes Graphviz (.dot)
 ├── docs/informe/               Fuente HTML del informe
 ├── datos/                      Archivo de puntuaciones (se crea al ganar)
-├── informe.pdf                 Informe final
+├── Informe_Juego_de_Memoria.pdf Informe final
 └── compilar|ejecutar|ejecutar_pruebas (.sh / .bat)
 ```
