@@ -1,11 +1,6 @@
 package memoria;
 
-/**
- * Ejecutor de pruebas sin dependencias externas. Ejecuta todas las pruebas,
- * imprime el resultado de cada una y termina con código 1 si alguna falla.
- *
- * <pre>./ejecutar_pruebas.sh</pre>
- */
+
 public final class EjecutarPruebas {
 
     private static int correctas;

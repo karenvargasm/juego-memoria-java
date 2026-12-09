@@ -5,9 +5,7 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.Random;
-
 import javax.swing.Timer;
-
 import memoria.modelo.Carta;
 import memoria.modelo.EstadoPartida;
 import memoria.modelo.Jugador;
@@ -21,16 +19,10 @@ import memoria.persistencia.RepositorioPuntuaciones;
 import memoria.vista.ConfiguracionPartida;
 import memoria.vista.VentanaPrincipal;
 
-/**
- * Controlador (patrón MVC): recibe las acciones del usuario desde la vista,
- * las traduce a operaciones sobre el modelo ({@link PartidaMemoria}) y le
- * pide a la vista que se redibuje. También administra los temporizadores:
- * el reloj de la partida (1 s), la pausa antes de ocultar dos cartas
- * distintas y la duración del resaltado de la pista.
- */
+
 public class JuegoController {
 
-    /** Ubicación por defecto del archivo de puntuaciones. */
+
     public static final Path ARCHIVO_PUNTUACIONES = Paths.get("datos", "puntuaciones.csv");
 
     private static final int PAUSA_OCULTAR_MS = 900;
@@ -57,7 +49,7 @@ public class JuegoController {
         this.finPista.setRepeats(false);
     }
 
-    /** Muestra la ventana; opcionalmente abre enseguida el diálogo de nueva partida. */
+
     public void iniciar(boolean abrirDialogoNuevaPartida) {
         try {
             int ignoradas = repositorio.cargar();
@@ -84,11 +76,11 @@ public class JuegoController {
         return partida;
     }
 
-    // ------------------------------------------------------------------
-    // Acciones del usuario
-    // ------------------------------------------------------------------
 
-    /** Abre el diálogo de configuración y, si se acepta, inicia una partida nueva. */
+
+
+
+
     public void nuevaPartida() {
         ConfiguracionPartida configuracion = vista.pedirNuevaPartida();
         if (configuracion != null) {
@@ -96,7 +88,7 @@ public class JuegoController {
         }
     }
 
-    /** Inicia una partida con los datos indicados. */
+
     public void iniciarPartida(Nivel nivel, java.util.List<String> nombres) {
         detenerTemporizadores();
         try {
@@ -110,7 +102,7 @@ public class JuegoController {
         reloj.start();
     }
 
-    /** Se llama cuando el usuario pulsa una carta. */
+
     public void elegirCarta(int fila, int columna) {
         if (partida == null) {
             return;
@@ -139,7 +131,7 @@ public class JuegoController {
         }
     }
 
-    /** Resalta una pareja ya vista (si existe). Cuesta un intento. */
+
     public void pedirPista() {
         if (partida == null || partida.estado() != EstadoPartida.EN_CURSO) {
             return;
@@ -161,9 +153,7 @@ public class JuegoController {
         vista.mostrarRanking(repositorio, partida == null ? Nivel.MEDIO : partida.nivel());
     }
 
-    // ------------------------------------------------------------------
-    // Temporizadores
-    // ------------------------------------------------------------------
+
 
     private void alPasarSegundo() {
         partida.tick();
@@ -195,9 +185,8 @@ public class JuegoController {
         quitarPista();
     }
 
-    // ------------------------------------------------------------------
-    // Fin de la partida
-    // ------------------------------------------------------------------
+
+
 
     private void terminarPartida() {
         detenerTemporizadores();
@@ -237,7 +226,7 @@ public class JuegoController {
         return sb.toString();
     }
 
-    /** Guarda la puntuación en el ranking y devuelve el texto informativo para el usuario. */
+
     private String registrarPuntuacion() {
         Optional<Puntuacion> puntuacion = partida.puntuacionFinal(LocalDate.now());
         if (!puntuacion.isPresent()) {

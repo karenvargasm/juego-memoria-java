@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Compila el proyecto y genera dist/MemoriaEstructuras.jar (ejecutable).
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf out/main dist && mkdir -p out/main dist

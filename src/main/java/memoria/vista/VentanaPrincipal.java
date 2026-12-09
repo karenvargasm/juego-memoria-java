@@ -42,11 +42,7 @@ import memoria.modelo.PartidaMemoria;
 import memoria.modelo.Puntuacion;
 import memoria.persistencia.RepositorioPuntuaciones;
 
-/**
- * Ventana principal (vista del patrón MVC). No contiene lógica del juego:
- * lee el estado del modelo para dibujarlo y reenvía las acciones del usuario
- * al controlador.
- */
+
 public class VentanaPrincipal extends JFrame {
 
     private static final long serialVersionUID = 1L;
@@ -106,9 +102,9 @@ public class VentanaPrincipal extends JFrame {
         botonPista.setEnabled(false);
     }
 
-    // ------------------------------------------------------------------
-    // Construcción de la interfaz
-    // ------------------------------------------------------------------
+
+
+
 
     private JMenuBar crearMenu() {
         JMenuBar barra = new JMenuBar();
@@ -417,11 +413,11 @@ public class VentanaPrincipal extends JFrame {
         return componente;
     }
 
-    // ------------------------------------------------------------------
-    // API que usa el controlador
-    // ------------------------------------------------------------------
 
-    /** Construye el tablero de una partida nueva y lo muestra. */
+
+
+
+
     public void mostrarPartida(PartidaMemoria partida) {
         contenedorTablero.removeAll();
         panelTablero = new PanelTablero(partida.tablero(), controlador::elegirCarta);
@@ -436,7 +432,7 @@ public class VentanaPrincipal extends JFrame {
         refrescar(partida);
     }
 
-    /** Actualiza tablero, contadores, jugadores e historial según el estado del modelo. */
+
     public void refrescar(PartidaMemoria partida) {
         if (panelTablero != null) {
             panelTablero.refrescar();
@@ -511,7 +507,7 @@ public class VentanaPrincipal extends JFrame {
         JOptionPane.showMessageDialog(this, mensaje, titulo, JOptionPane.INFORMATION_MESSAGE);
     }
 
-    /** Pide configuración de la nueva partida; {@code null} si el usuario cancela. */
+
     public ConfiguracionPartida pedirNuevaPartida() {
         return new DialogoNuevaPartida(this).pedir();
     }

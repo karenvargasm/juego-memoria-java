@@ -27,10 +27,7 @@ final class PruebasModelo {
     private PruebasModelo() {
     }
 
-    /**
-     * Mazo fijo 3x4 (nivel FÁCIL). Parejas por posición (fila,columna):
-     * s0:(0,0)(1,2)  s1:(0,1)(1,3)  s2:(0,2)(2,0)  s3:(0,3)(2,1)  s4:(1,0)(2,2)  s5:(1,1)(2,3)
-     */
+
     private static final Integer[] MAZO = {0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5};
     private static final int[][] PAREJAS = {
         {0, 0, 1, 2}, {0, 1, 1, 3}, {0, 2, 2, 0}, {0, 3, 2, 1}, {1, 0, 2, 2}, {1, 1, 2, 3}
@@ -120,7 +117,7 @@ final class PruebasModelo {
             verdadero(!p.tablero().obtener(0, 0).estaVolteada(), "debe ocultarse");
             verdadero(!p.tablero().obtener(0, 1).estaVolteada(), "debe ocultarse");
             igual("Luis", p.jugadorActual().nombre());
-            // vuelve a Ana tras el siguiente fallo de Luis
+
             p.voltear(0, 0);
             p.voltear(0, 1);
             p.ocultarSeleccion();
@@ -129,13 +126,13 @@ final class PruebasModelo {
         prueba("Partida: movimientos no permitidos lanzan MovimientoInvalidoException", () -> {
             PartidaMemoria p = partida("Ana");
             p.voltear(0, 0);
-            lanza(MovimientoInvalidoException.class, () -> p.voltear(0, 0)); // ya volteada
-            p.voltear(0, 1); // fallo
-            lanza(MovimientoInvalidoException.class, () -> p.voltear(2, 3)); // esperando ocultar
+            lanza(MovimientoInvalidoException.class, () -> p.voltear(0, 0));
+            p.voltear(0, 1);
+            lanza(MovimientoInvalidoException.class, () -> p.voltear(2, 3));
             p.ocultarSeleccion();
             jugarPareja(p, PAREJAS[0]);
-            lanza(MovimientoInvalidoException.class, () -> p.voltear(0, 0)); // ya emparejada
-            lanza(IllegalArgumentException.class, () -> p.voltear(9, 9)); // fuera del tablero
+            lanza(MovimientoInvalidoException.class, () -> p.voltear(0, 0));
+            lanza(IllegalArgumentException.class, () -> p.voltear(9, 9));
         });
         prueba("Partida: ocultarSeleccion sin cartas pendientes no cambia nada", () -> {
             PartidaMemoria p = partida("Ana", "Luis");
@@ -171,7 +168,7 @@ final class PruebasModelo {
             p.tick();
             igual(EstadoPartida.TIEMPO_AGOTADO, p.estado());
             igual(0, p.segundosRestantes());
-            p.tick(); // no debe pasar del límite
+            p.tick();
             igual(Nivel.FACIL.segundosLimite(), p.segundosTranscurridos());
             lanza(MovimientoInvalidoException.class, () -> p.voltear(0, 0));
             verdadero(!p.puntuacionFinal(LocalDate.now()).isPresent(), "no hay puntuación si se pierde");
@@ -190,10 +187,10 @@ final class PruebasModelo {
         prueba("Partida: la pista encuentra una pareja ya vista y cuesta un intento", () -> {
             PartidaMemoria p = partida("Ana");
             verdadero(!p.pista().isPresent(), "sin cartas vistas no hay pista");
-            p.voltear(0, 0); // s0
-            p.voltear(0, 1); // s1 (fallo)
+            p.voltear(0, 0);
+            p.voltear(0, 1);
             p.ocultarSeleccion();
-            p.voltear(1, 2); // s0 de nuevo: ya se conoce la pareja
+            p.voltear(1, 2);
             int intentosAntes = p.jugadorActual().intentos();
             Optional<Carta[]> pista = p.pista();
             verdadero(pista.isPresent(), "debe haber pista");
@@ -204,10 +201,10 @@ final class PruebasModelo {
         prueba("Partida: dos jugadores, gana quien tiene más parejas (clasificación con QuickSort)", () -> {
             PartidaMemoria p = partida("Ana", "Luis");
             for (int k = 0; k < 4; k++) {
-                jugarPareja(p, PAREJAS[k]); // Ana acierta 4 y conserva el turno
+                jugarPareja(p, PAREJAS[k]);
             }
             p.voltear(1, 0);
-            p.voltear(1, 1); // fallo de Ana
+            p.voltear(1, 1);
             p.ocultarSeleccion();
             igual("Luis", p.jugadorActual().nombre());
             jugarPareja(p, PAREJAS[4]);
@@ -257,7 +254,7 @@ final class PruebasModelo {
                         if (a.estaEmparejada()) {
                             continue;
                         }
-                        // busca su pareja
+
                         for (int f2 = 0; f2 < t.filas(); f2++) {
                             for (int c2 = 0; c2 < t.columnas(); c2++) {
                                 Carta b = t.obtener(f2, c2);

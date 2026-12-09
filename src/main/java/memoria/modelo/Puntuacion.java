@@ -3,13 +3,10 @@ package memoria.modelo;
 import java.time.LocalDate;
 import java.util.Comparator;
 
-/**
- * Puntuación de una partida ganada. Un registro es mejor cuanto menor es el
- * tiempo y, a igualdad de tiempo, cuantos menos intentos se hayan usado.
- */
+
 public class Puntuacion {
 
-    /** Orden del ranking: menor tiempo, luego menos intentos, luego nombre. */
+
     public static final Comparator<Puntuacion> ORDEN_RANKING = new Comparator<Puntuacion>() {
         @Override
         public int compare(Puntuacion a, Puntuacion b) {
@@ -63,12 +60,12 @@ public class Puntuacion {
         return fecha;
     }
 
-    /** {@code true} si esta puntuación es estrictamente mejor que la otra. */
+
     public boolean mejorQue(Puntuacion otra) {
         return ORDEN_RANKING.compare(this, otra) < 0;
     }
 
-    /** Formatea segundos como mm:ss. */
+
     public static String formatearTiempo(int segundos) {
         return String.format("%02d:%02d", segundos / 60, segundos % 60);
     }

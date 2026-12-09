@@ -59,7 +59,7 @@ final class PruebasPersistencia {
         });
         prueba("Repositorio: guardar y volver a cargar conserva los datos", () -> {
             Path dir = Files.createTempDirectory("memoria");
-            Path archivo = dir.resolve("sub").resolve("p.csv"); // el subdirectorio se crea solo
+            Path archivo = dir.resolve("sub").resolve("p.csv");
             RepositorioPuntuaciones a = new RepositorioPuntuaciones(archivo);
             a.registrar(p("Ana", Nivel.DIFICIL, 100, 30));
             a.registrar(p("Luis", Nivel.FACIL, 30, 9));

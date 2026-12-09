@@ -153,7 +153,6 @@ se ignoran durante la carga y se contabilizan; los errores de lectura o escritur
 ## Informe y documentos
 
 - Informe final: [PDF](Informe_Juego_de_Memoria.pdf).
-- Fuente editable del informe: [`docs/informe/informe.html`](docs/informe/informe.html).
 - Diagramas en formato fuente: [`docs/diagramas/`](docs/diagramas/).
 
 ## Estructura del repositorio
@@ -164,7 +163,6 @@ se ignoran durante la carga y se contabilizan; los errores de lectura o escritur
 ├── src/test/java/memoria/       Pruebas y generador de capturas
 ├── docs/img/                    Capturas y diagramas PNG
 ├── docs/diagramas/              Diagramas Graphviz (.dot)
-├── docs/informe/                Fuente HTML del informe
 ├── datos/                       Puntuaciones (se crea al guardar una marca)
 ├── dist/                        JAR generado al compilar
 ├── compilar.*                   Scripts de compilación

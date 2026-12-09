@@ -3,7 +3,7 @@ package memoria.vista;
 import java.awt.Color;
 import java.awt.Font;
 
-/** Colores y tipografías compartidos por toda la interfaz. */
+
 final class Tema {
 
     static final Color FONDO = new Color(0xF5F5FA);
@@ -24,7 +24,7 @@ final class Tema {
     static final Color PISTA_FONDO = new Color(0xFFF0E1);
     static final Color SOMBRA = new Color(0x29264D);
 
-    /** Colores de los símbolos (mismo orden que {@code Simbolo.COLORES}). */
+
     static final Color[] COLORES_SIMBOLO = {new Color(0xE98958), new Color(0x5279D8), new Color(0x9270CC)};
 
     static final Font TITULO = new Font(Font.SANS_SERIF, Font.BOLD, 20);

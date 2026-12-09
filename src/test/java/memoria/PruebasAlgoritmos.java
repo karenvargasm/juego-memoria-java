@@ -20,7 +20,7 @@ final class PruebasAlgoritmos {
     private PruebasAlgoritmos() {
     }
 
-    /** Elemento con clave y etiqueta, para comprobar la estabilidad. */
+
     private static final class Par {
         private final int clave;
         private final int orden;

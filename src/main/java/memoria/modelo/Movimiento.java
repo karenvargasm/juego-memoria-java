@@ -1,9 +1,6 @@
 package memoria.modelo;
 
-/**
- * Registro inmutable de una carta volteada. Los movimientos se guardan en una
- * lista enlazada que forma el historial de la partida.
- */
+
 public class Movimiento {
 
     private final int numero;

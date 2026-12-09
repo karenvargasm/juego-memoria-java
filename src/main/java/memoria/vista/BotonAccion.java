@@ -11,7 +11,7 @@ import java.awt.geom.RoundRectangle2D;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 
-/** Botón plano con estados de interacción y variantes para la interfaz. */
+
 final class BotonAccion extends JButton {
 
     private static final long serialVersionUID = 1L;

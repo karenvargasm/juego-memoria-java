@@ -1,6 +1,6 @@
 package memoria;
 
-/** Aserciones mínimas para las pruebas (el proyecto no depende de librerías externas). */
+
 final class Verificar {
 
     private Verificar() {
@@ -18,7 +18,7 @@ final class Verificar {
         }
     }
 
-    /** Verifica que la acción lance una excepción del tipo indicado. */
+
     static void lanza(Class<? extends Throwable> tipo, Accion accion) {
         try {
             accion.ejecutar();

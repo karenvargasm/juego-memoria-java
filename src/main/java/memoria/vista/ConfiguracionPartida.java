@@ -5,7 +5,7 @@ import java.util.List;
 
 import memoria.modelo.Nivel;
 
-/** Datos elegidos por el usuario en el diálogo "Nuevo juego". */
+
 public final class ConfiguracionPartida {
 
     private final Nivel nivel;

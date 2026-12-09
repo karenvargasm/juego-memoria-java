@@ -1,5 +1,4 @@
 @echo off
-REM Compila y ejecuta las pruebas automaticas - Windows
 cd /d "%~dp0"
 if exist out\test rmdir /s /q out\test
 mkdir out\test

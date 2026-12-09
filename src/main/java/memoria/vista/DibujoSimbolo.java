@@ -9,13 +9,13 @@ import java.awt.geom.Rectangle2D;
 
 import memoria.modelo.Simbolo;
 
-/** Dibuja con Java2D los símbolos de las cartas (6 formas × 3 colores). */
+
 final class DibujoSimbolo {
 
     private DibujoSimbolo() {
     }
 
-    /** Dibuja el símbolo centrado en el cuadrado de lado {@code lado} cuya esquina superior izquierda es (x, y). */
+
     static void dibujar(Graphics2D g2, int idSimbolo, double x, double y, double lado) {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setColor(Tema.COLORES_SIMBOLO[Simbolo.color(idSimbolo)]);

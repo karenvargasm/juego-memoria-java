@@ -13,7 +13,7 @@ import javax.swing.Timer;
 
 import memoria.modelo.Carta;
 
-/** Botón que representa una carta: reverso, cara visible o pareja encontrada. */
+
 final class BotonCarta extends JButton {
 
     private static final long serialVersionUID = 1L;

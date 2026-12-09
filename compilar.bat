@@ -1,5 +1,4 @@
 @echo off
-REM Compila el proyecto y genera dist\MemoriaEstructuras.jar (Windows)
 cd /d "%~dp0"
 if exist out\main rmdir /s /q out\main
 if exist dist rmdir /s /q dist

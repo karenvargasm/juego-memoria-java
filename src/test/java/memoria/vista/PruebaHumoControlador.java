@@ -14,11 +14,7 @@ import memoria.modelo.PartidaMemoria;
 import memoria.modelo.Tablero;
 import memoria.persistencia.RepositorioPuntuaciones;
 
-/**
- * Prueba de humo de la interfaz con temporizadores reales (requiere entorno
- * gráfico; en Linux sin pantalla: {@code xvfb-run -a java -cp out/test memoria.vista.PruebaHumoControlador}).
- * Verifica que el reloj avance y que las cartas distintas se oculten solas.
- */
+
 public final class PruebaHumoControlador {
 
     private PruebaHumoControlador() {
@@ -35,7 +31,7 @@ public final class PruebaHumoControlador {
         });
         final PartidaMemoria p = c[0].partida();
         final Tablero t = p.tablero();
-        // dos cartas distintas
+
         Carta a = t.obtener(0, 0);
         Carta b = null;
         for (int i = 1; i < 12 && b == null; i++) {

@@ -23,7 +23,7 @@ import javax.swing.JTextField;
 import memoria.modelo.Jugador;
 import memoria.modelo.Nivel;
 
-/** Diálogo para elegir modo (1 o 2 jugadores), nombres y nivel. Valida los datos antes de aceptar. */
+
 public final class DialogoNuevaPartida extends JDialog {
 
     private static final long serialVersionUID = 1L;
@@ -43,7 +43,7 @@ public final class DialogoNuevaPartida extends JDialog {
         construir();
     }
 
-    /** Muestra el diálogo y devuelve la configuración elegida, o {@code null} si se canceló. */
+
     public ConfiguracionPartida pedir() {
         resultado = null;
         pack();
@@ -52,7 +52,7 @@ public final class DialogoNuevaPartida extends JDialog {
         return resultado;
     }
 
-    /** Configura el diálogo sin mostrarlo (se usa para generar capturas de documentación). */
+
     void prepararVista(boolean dos, String nombre1, String nombre2, Nivel nivel) {
         dosJugadores.setSelected(dos);
         unJugador.setSelected(!dos);

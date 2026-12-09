@@ -23,7 +23,7 @@ import memoria.modelo.Nivel;
 import memoria.modelo.Puntuacion;
 import memoria.persistencia.RepositorioPuntuaciones;
 
-/** Muestra el ranking de cada nivel (mejor tiempo y, a igualdad, menos intentos). */
+
 public final class DialogoRanking extends JDialog {
 
     private static final long serialVersionUID = 1L;

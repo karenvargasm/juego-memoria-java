@@ -12,22 +12,7 @@ import memoria.estructuras.ColaCircular;
 import memoria.estructuras.ListaEnlazada;
 import memoria.estructuras.Pila;
 
-/**
- * Lógica de una partida del juego de memoria (modelo del patrón MVC). No
- * depende de Swing, por lo que puede probarse de forma aislada.
- *
- * <p>Estructuras de datos utilizadas:</p>
- * <ul>
- *   <li><b>Matriz</b> ({@link Tablero}): distribución de las cartas.</li>
- *   <li><b>Pila</b>: cartas seleccionadas temporalmente en el intento actual.</li>
- *   <li><b>Lista enlazada</b>: historial de movimientos y cartas ya vistas.</li>
- *   <li><b>Cola circular</b>: turnos de los jugadores.</li>
- * </ul>
- *
- * <p>El tiempo no se mide con el reloj del sistema: la capa de control llama
- * a {@link #tick()} una vez por segundo. Así la lógica es determinista y
- * fácil de probar.</p>
- */
+
 public class PartidaMemoria {
 
     private final Nivel nivel;
@@ -43,17 +28,12 @@ public class PartidaMemoria {
     private int paresEncontrados;
     private int pistasUsadas;
 
-    /**
-     * Crea una partida con un tablero aleatorio.
-     *
-     * @param nombres nombres de 1 o 2 jugadores (distintos entre sí)
-     * @throws IllegalArgumentException si los nombres o el nivel no son válidos
-     */
+
     public PartidaMemoria(Nivel nivel, List<String> nombres, Random azar) {
         this(nivel, nombres, nivel == null ? null : Tablero.generar(nivel, azar));
     }
 
-    /** Crea una partida con un tablero ya construido (útil en pruebas). */
+
     public PartidaMemoria(Nivel nivel, List<String> nombres, Tablero tablero) {
         if (nivel == null || tablero == null) {
             throw new IllegalArgumentException("Nivel y tablero son obligatorios");
@@ -79,17 +59,9 @@ public class PartidaMemoria {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Jugadas
-    // ------------------------------------------------------------------
 
-    /**
-     * Voltea la carta de la posición indicada.
-     *
-     * @throws MovimientoInvalidoException si la partida terminó, hay cartas
-     *         pendientes de ocultar o la carta ya está volteada/emparejada
-     * @throws IllegalArgumentException    si la posición está fuera del tablero
-     */
+
+
     public ResultadoJugada voltear(int fila, int columna) throws MovimientoInvalidoException {
         if (estado.haTerminado()) {
             throw new MovimientoInvalidoException("La partida ya terminó");
@@ -115,7 +87,7 @@ public class PartidaMemoria {
             return ResultadoJugada.PRIMERA_CARTA;
         }
 
-        // Segunda carta: se evalúa el intento.
+
         actual.registrarIntento();
         Carta segunda = seleccion.pop();
         Carta primera = seleccion.pop();
@@ -128,9 +100,9 @@ public class PartidaMemoria {
             if (paresEncontrados == nivel.pares()) {
                 estado = EstadoPartida.GANADA;
             }
-            return ResultadoJugada.PAREJA_ENCONTRADA; // el jugador conserva el turno
+            return ResultadoJugada.PAREJA_ENCONTRADA;
         }
-        // Sin pareja: las cartas permanecen en la pila hasta que se oculten.
+
         seleccion.push(primera);
         seleccion.push(segunda);
         estado = EstadoPartida.ESPERANDO_OCULTAR;
@@ -138,10 +110,7 @@ public class PartidaMemoria {
         return ResultadoJugada.SIN_PAREJA;
     }
 
-    /**
-     * Oculta las dos cartas distintas que están a la vista y pasa el turno al
-     * siguiente jugador. No hace nada si no hay cartas pendientes de ocultar.
-     */
+
     public void ocultarSeleccion() {
         if (estado != EstadoPartida.ESPERANDO_OCULTAR) {
             return;
@@ -153,10 +122,7 @@ public class PartidaMemoria {
         estado = EstadoPartida.EN_CURSO;
     }
 
-    /**
-     * Avanza el reloj un segundo. Si se alcanza el límite del nivel la
-     * partida termina por tiempo agotado.
-     */
+
     public void tick() {
         if (estado.haTerminado()) {
             return;
@@ -167,13 +133,7 @@ public class PartidaMemoria {
         }
     }
 
-    /**
-     * Pista: busca recursivamente, entre las cartas ya vistas y aún sin
-     * emparejar, dos que formen pareja. Si la encuentra, cuesta un intento al
-     * jugador en turno.
-     *
-     * @return las dos cartas, o vacío si todavía no se conoce ninguna pareja
-     */
+
     public Optional<Carta[]> pista() {
         if (estado != EstadoPartida.EN_CURSO) {
             return Optional.empty();
@@ -194,14 +154,11 @@ public class PartidaMemoria {
         return Optional.of(new Carta[] {arreglo[indices[0]], arreglo[indices[1]]});
     }
 
-    // ------------------------------------------------------------------
-    // Resultados
-    // ------------------------------------------------------------------
 
-    /**
-     * Jugadores ordenados por parejas (descendente) y, a igualdad, por menos
-     * intentos. Se ordena con QuickSort.
-     */
+
+
+
+
     public Jugador[] clasificacion() {
         Jugador[] copia = jugadores.clone();
         Ordenamiento.quickSort(copia, new Comparator<Jugador>() {
@@ -219,7 +176,7 @@ public class PartidaMemoria {
         return copia;
     }
 
-    /** Jugadores con el máximo de parejas (más de uno en caso de empate). */
+
     public ListaEnlazada<Jugador> ganadores() {
         ListaEnlazada<Jugador> resultado = new ListaEnlazada<>();
         int maximo = clasificacion()[0].pares();
@@ -231,10 +188,7 @@ public class PartidaMemoria {
         return resultado;
     }
 
-    /**
-     * Puntuación para el ranking: sólo existe si la partida fue ganada
-     * (todas las parejas encontradas) y hay un único ganador.
-     */
+
     public Optional<Puntuacion> puntuacionFinal(LocalDate fecha) {
         if (estado != EstadoPartida.GANADA) {
             return Optional.empty();
@@ -247,9 +201,9 @@ public class PartidaMemoria {
         return Optional.of(new Puntuacion(ganador.nombre(), nivel, segundosTranscurridos, ganador.intentos(), fecha));
     }
 
-    // ------------------------------------------------------------------
-    // Consultas
-    // ------------------------------------------------------------------
+
+
+
 
     public Nivel nivel() {
         return nivel;
@@ -291,7 +245,7 @@ public class PartidaMemoria {
         return pistasUsadas;
     }
 
-    /** Intentos totales de todos los jugadores (incluye el costo de las pistas). */
+
     public int intentosTotales() {
         int total = 0;
         for (Jugador jugador : jugadores) {
@@ -304,7 +258,7 @@ public class PartidaMemoria {
         return jugadores.length == 2;
     }
 
-    // ------------------------------------------------------------------
+
 
     private void registrarVista(Carta carta) {
         if (!cartasVistas.contiene(carta)) {

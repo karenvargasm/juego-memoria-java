@@ -19,7 +19,7 @@ final class PruebasEstructuras {
     }
 
     static void ejecutar() {
-        // ---- Pila ----
+
         prueba("Pila: respeta el orden LIFO", () -> {
             Pila<Integer> p = new Pila<>();
             p.push(1);
@@ -44,7 +44,7 @@ final class PruebasEstructuras {
             igual(0, p.tamano());
         });
 
-        // ---- Lista enlazada ----
+
         prueba("ListaEnlazada: agregar, obtener y tamaño", () -> {
             ListaEnlazada<String> l = new ListaEnlazada<>();
             l.agregar("a");
@@ -89,7 +89,7 @@ final class PruebasEstructuras {
             igual(7, l.obtener(0));
         });
 
-        // ---- Cola circular ----
+
         prueba("ColaCircular: orden FIFO", () -> {
             ColaCircular<String> c = new ColaCircular<>(3);
             c.encolar("a");
@@ -127,7 +127,7 @@ final class PruebasEstructuras {
             lanza(IllegalArgumentException.class, () -> new ColaCircular<Integer>(0));
         });
 
-        // ---- Árbol binario de búsqueda ----
+
         prueba("ABB: insertar y buscar", () -> {
             ArbolBinarioBusqueda<String, Integer> a = new ArbolBinarioBusqueda<>();
             igual(null, a.insertar("m", 1));
@@ -168,7 +168,7 @@ final class PruebasEstructuras {
             for (int k = 1; k <= 10; k++) {
                 lista.insertar(k, k);
             }
-            igual(10, lista.altura()); // peor caso: claves ya ordenadas
+            igual(10, lista.altura());
         });
         prueba("ABB: clave nula lanza excepción", () -> {
             ArbolBinarioBusqueda<String, Integer> a = new ArbolBinarioBusqueda<>();

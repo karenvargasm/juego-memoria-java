@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 import memoria.modelo.Carta;
 import memoria.modelo.Tablero;
 
-/** Cuadrícula de botones que representa la matriz de cartas. */
+
 final class PanelTablero extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -34,7 +34,7 @@ final class PanelTablero extends JPanel {
         }
     }
 
-    /** Vuelve a dibujar todas las cartas según el estado del modelo. */
+
     void refrescar() {
         for (BotonCarta b : botones) {
             b.refrescar();
@@ -47,7 +47,7 @@ final class PanelTablero extends JPanel {
         }
     }
 
-    /** Resalta (o quita el resaltado de) las cartas indicadas. */
+
     void resaltar(Carta[] cartas, boolean resaltar) {
         for (BotonCarta b : botones) {
             for (Carta c : cartas) {

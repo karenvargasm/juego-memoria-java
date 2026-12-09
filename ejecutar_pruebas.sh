@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Compila el código y ejecuta las pruebas automáticas (no requiere librerías externas).
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf out/test && mkdir -p out/test

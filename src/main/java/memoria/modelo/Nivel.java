@@ -1,9 +1,6 @@
 package memoria.modelo;
 
-/**
- * Niveles de dificultad. Cada nivel define el tamaño de la matriz de cartas
- * y el tiempo límite de la partida.
- */
+
 public enum Nivel {
     FACIL("Fácil", 3, 4, 90),
     MEDIO("Medio", 4, 4, 120),
@@ -33,7 +30,7 @@ public enum Nivel {
         return segundosLimite;
     }
 
-    /** Cantidad de parejas = cartas / 2. */
+
     public int pares() {
         return filas * columnas / 2;
     }

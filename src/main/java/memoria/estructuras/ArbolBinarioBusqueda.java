@@ -1,26 +1,6 @@
 package memoria.estructuras;
 
-/**
- * Árbol binario de búsqueda (ABB) que asocia una clave comparable con un
- * valor. Para cada nodo, las claves del subárbol izquierdo son menores y las
- * del derecho mayores. No admite claves repetidas: insertar una clave
- * existente reemplaza su valor.
- *
- * <p><b>Uso en el juego:</b> almacena las puntuaciones de los jugadores
- * (clave = nombre del jugador) para consultar o actualizar el mejor registro
- * de un jugador sin recorrer toda la colección.</p>
- *
- * <p>Todas las operaciones principales se implementan de forma
- * <b>recursiva</b>.</p>
- *
- * <p><b>Complejidad:</b> insertar y buscar O(h), donde h es la altura; O(log n)
- * en promedio y O(n) en el peor caso (árbol degenerado, por ejemplo al
- * insertar claves ya ordenadas). Recorrido en orden O(n). Espacio O(n) y
- * pila de recursión O(h).</p>
- *
- * @param <K> tipo de la clave (comparable)
- * @param <V> tipo del valor
- */
+
 public class ArbolBinarioBusqueda<K extends Comparable<? super K>, V> {
 
     private static final class Nodo<K, V> {
@@ -38,12 +18,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<? super K>, V> {
     private Nodo<K, V> raiz;
     private int tamano;
 
-    /**
-     * Inserta o reemplaza el valor asociado a la clave.
-     *
-     * @return el valor anterior, o {@code null} si la clave era nueva
-     * @throws IllegalArgumentException si la clave es nula
-     */
+
     public V insertar(K clave, V valor) {
         validarClave(clave);
         V anterior = buscar(clave);
@@ -51,7 +26,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<? super K>, V> {
         return anterior;
     }
 
-    /** Caso base: posición vacía. Caso recursivo: descender por el subárbol. */
+
     private Nodo<K, V> insertar(Nodo<K, V> nodo, K clave, V valor) {
         if (nodo == null) {
             tamano++;
@@ -68,11 +43,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<? super K>, V> {
         return nodo;
     }
 
-    /**
-     * Busca el valor asociado a una clave.
-     *
-     * @return el valor, o {@code null} si la clave no existe
-     */
+
     public V buscar(K clave) {
         validarClave(clave);
         return buscar(raiz, clave);
@@ -93,10 +64,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<? super K>, V> {
         return buscar(clave) != null;
     }
 
-    /**
-     * Recorrido en orden (izquierdo, raíz, derecho): devuelve los valores
-     * ordenados por clave ascendente. O(n).
-     */
+
     public ListaEnlazada<V> enOrden() {
         ListaEnlazada<V> resultado = new ListaEnlazada<>();
         enOrden(raiz, resultado);
@@ -112,7 +80,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<? super K>, V> {
         enOrden(nodo.derecho, destino);
     }
 
-    /** Altura del árbol (0 si está vacío, 1 si sólo tiene la raíz). O(n). */
+
     public int altura() {
         return altura(raiz);
     }

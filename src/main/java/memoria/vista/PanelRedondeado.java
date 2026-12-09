@@ -8,7 +8,7 @@ import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.JPanel;
 
-/** Superficie reutilizable para tarjetas y paneles con esquinas suaves. */
+
 final class PanelRedondeado extends JPanel {
 
     private static final long serialVersionUID = 1L;

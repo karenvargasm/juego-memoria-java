@@ -1,6 +1,6 @@
 package memoria.modelo;
 
-/** Una carta del tablero. Dos cartas forman pareja si tienen el mismo símbolo. */
+
 public class Carta {
 
     private final int idSimbolo;
@@ -10,7 +10,7 @@ public class Carta {
     private boolean emparejada;
 
     public Carta(int idSimbolo, int fila, int columna) {
-        Simbolo.nombre(idSimbolo); // valida el identificador
+        Simbolo.nombre(idSimbolo);
         this.idSimbolo = idSimbolo;
         this.fila = fila;
         this.columna = columna;
@@ -45,7 +45,7 @@ public class Carta {
         this.volteada = true;
     }
 
-    /** Dos cartas distintas con el mismo símbolo forman pareja. */
+
     public boolean coincideCon(Carta otra) {
         return otra != null && otra != this && otra.idSimbolo == idSimbolo;
     }

@@ -19,19 +19,7 @@ import memoria.estructuras.ListaEnlazada;
 import memoria.modelo.Nivel;
 import memoria.modelo.Puntuacion;
 
-/**
- * Almacén de puntuaciones. Mantiene un <b>árbol binario de búsqueda por cada
- * nivel</b>, con el nombre del jugador (en minúsculas) como clave y su mejor
- * {@link Puntuacion} como valor. Así se puede consultar o actualizar el
- * récord de un jugador en O(h) sin recorrer todos los registros.
- *
- * <p>Para mostrar el ranking se recorre el árbol en orden (O(n)) y el
- * resultado se ordena por tiempo e intentos con MergeSort (O(n log n)).</p>
- *
- * <p>Los datos se guardan en un archivo de texto con formato
- * {@code NIVEL;jugador;segundos;intentos;fecha}. Las líneas dañadas se
- * ignoran y se cuentan, sin interrumpir la carga.</p>
- */
+
 public class RepositorioPuntuaciones {
 
     private final Path archivo;
@@ -48,12 +36,7 @@ public class RepositorioPuntuaciones {
         }
     }
 
-    /**
-     * Carga las puntuaciones del archivo (si no existe, el ranking queda vacío).
-     *
-     * @return cantidad de líneas dañadas que se ignoraron
-     * @throws PersistenciaException si el archivo existe pero no puede leerse
-     */
+
     public int cargar() throws PersistenciaException {
         for (Nivel nivel : Nivel.values()) {
             arboles.put(nivel, new ArbolBinarioBusqueda<String, Puntuacion>());
@@ -82,13 +65,7 @@ public class RepositorioPuntuaciones {
         return lineasIgnoradas;
     }
 
-    /**
-     * Registra una puntuación si es el primer registro del jugador en ese
-     * nivel o mejora el anterior, y guarda el archivo.
-     *
-     * @return {@code true} si se almacenó (nuevo récord personal)
-     * @throws PersistenciaException si no se pudo escribir el archivo
-     */
+
     public boolean registrar(Puntuacion puntuacion) throws PersistenciaException {
         if (puntuacion == null) {
             throw new IllegalArgumentException("La puntuación no puede ser nula");
@@ -100,7 +77,7 @@ public class RepositorioPuntuaciones {
         return almacenada;
     }
 
-    /** Ranking de un nivel ordenado de mejor a peor (MergeSort). */
+
     public Puntuacion[] ranking(Nivel nivel) {
         ListaEnlazada<Puntuacion> enOrden = arboles.get(nivel).enOrden();
         Puntuacion[] arreglo = enOrden.aArreglo(new Puntuacion[0]);
@@ -108,7 +85,7 @@ public class RepositorioPuntuaciones {
         return arreglo;
     }
 
-    /** Posición (desde 1) de un jugador en el ranking del nivel, o -1 si no figura. */
+
     public int posicion(Nivel nivel, String jugador) {
         Puntuacion[] ranking = ranking(nivel);
         for (int i = 0; i < ranking.length; i++) {
@@ -119,7 +96,7 @@ public class RepositorioPuntuaciones {
         return -1;
     }
 
-    /** Mejor puntuación almacenada para el jugador en el nivel (búsqueda en el ABB), o {@code null}. */
+
     public Puntuacion buscar(Nivel nivel, String jugador) {
         return arboles.get(nivel).buscar(clave(jugador));
     }
@@ -140,7 +117,7 @@ public class RepositorioPuntuaciones {
         return archivo;
     }
 
-    // ------------------------------------------------------------------
+
 
     private boolean insertarSiMejora(Puntuacion nueva) {
         ArbolBinarioBusqueda<String, Puntuacion> arbol = arboles.get(nueva.nivel());
@@ -171,7 +148,7 @@ public class RepositorioPuntuaciones {
             if (padre != null) {
                 Files.createDirectories(padre);
             }
-            // Se escribe en un temporal y luego se reemplaza para no dejar un archivo a medias.
+
             Path temporal = archivo.resolveSibling(archivo.getFileName() + ".tmp");
             Files.write(temporal, lineas, StandardCharsets.UTF_8);
             Files.move(temporal, archivo, StandardCopyOption.REPLACE_EXISTING);
@@ -180,7 +157,7 @@ public class RepositorioPuntuaciones {
         }
     }
 
-    /** Convierte una línea del archivo en puntuación; devuelve {@code null} si está dañada. */
+
     private static Puntuacion interpretar(String linea) {
         String[] partes = linea.split(";", -1);
         if (partes.length != 5) {
