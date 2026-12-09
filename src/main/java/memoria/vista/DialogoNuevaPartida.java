@@ -33,6 +33,8 @@ public final class DialogoNuevaPartida extends JDialog {
     private final JTextField campoJugador1 = new JTextField("", 14);
     private final JTextField campoJugador2 = new JTextField("", 14);
     private final JComboBox<Nivel> comboNivel = new JComboBox<>(Nivel.values());
+    private final JPanel formulario = new JPanel(new GridBagLayout());
+    private final JPanel panelModo = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
     private final JLabel mensajeError = new JLabel(" ");
     private transient ConfiguracionPartida resultado;
 
@@ -56,8 +58,8 @@ public final class DialogoNuevaPartida extends JDialog {
         unJugador.setSelected(!dos);
         campoJugador1.setText(nombre1);
         campoJugador2.setText(nombre2);
-        campoJugador2.setEnabled(dos);
         comboNivel.setSelectedItem(nivel);
+        actualizarFormulario();
     }
 
     private void construir() {
@@ -76,28 +78,33 @@ public final class DialogoNuevaPartida extends JDialog {
         grupo.add(dosJugadores);
         unJugador.setOpaque(false);
         dosJugadores.setOpaque(false);
-        unJugador.addActionListener(e -> campoJugador2.setEnabled(false));
-        dosJugadores.addActionListener(e -> campoJugador2.setEnabled(true));
+        unJugador.setFont(Tema.NORMAL);
+        dosJugadores.setFont(Tema.NORMAL);
+        unJugador.setForeground(Tema.TINTA);
+        dosJugadores.setForeground(Tema.TINTA);
+        unJugador.addActionListener(e -> actualizarFormulario());
+        dosJugadores.addActionListener(e -> actualizarFormulario());
         campoJugador2.setEnabled(false);
+        estilizarCampo(campoJugador1);
+        estilizarCampo(campoJugador2);
+        comboNivel.setFont(Tema.NORMAL);
+        comboNivel.setBackground(Tema.PANEL);
+        comboNivel.setForeground(Tema.TINTA);
+        comboNivel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Tema.BORDE, 1, true),
+                BorderFactory.createEmptyBorder(4, 7, 4, 7)));
 
-        JPanel modo = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        modo.setOpaque(false);
-        modo.add(unJugador);
-        modo.add(dosJugadores);
-
-        JPanel formulario = new JPanel(new GridBagLayout());
+        panelModo.setOpaque(false);
+        panelModo.add(unJugador);
+        panelModo.add(dosJugadores);
         formulario.setOpaque(false);
-        agregarFila(formulario, 0, "Modo", modo);
-        agregarFila(formulario, 1, "Jugador 1", campoJugador1);
-        agregarFila(formulario, 2, "Jugador 2", campoJugador2);
-        agregarFila(formulario, 3, "Nivel", comboNivel);
         contenido.add(formulario, BorderLayout.CENTER);
 
         mensajeError.setForeground(Tema.ERROR);
         mensajeError.setFont(Tema.PEQUENA);
 
-        JButton cancelar = new JButton("Cancelar");
-        JButton jugar = new JButton("Jugar");
+        JButton cancelar = new BotonAccion("Cancelar", BotonAccion.Variante.SECUNDARIA);
+        JButton jugar = new BotonAccion("Empezar", BotonAccion.Variante.PRINCIPAL);
         cancelar.addActionListener(e -> dispose());
         jugar.addActionListener(e -> aceptar());
         getRootPane().setDefaultButton(jugar);
@@ -114,8 +121,39 @@ public final class DialogoNuevaPartida extends JDialog {
         contenido.add(pie, BorderLayout.SOUTH);
 
         setContentPane(contenido);
-        setMinimumSize(new Dimension(380, 0));
+        setMinimumSize(new Dimension(410, 0));
         setResizable(false);
+        actualizarFormulario();
+    }
+
+    private void actualizarFormulario() {
+        boolean dos = dosJugadores.isSelected();
+        campoJugador2.setEnabled(dos);
+        formulario.removeAll();
+        agregarFila(formulario, 0, "Modo", panelModo);
+        agregarFila(formulario, 1, dos ? "Jugador 1" : "Tu nombre", campoJugador1);
+        int filaNivel = 2;
+        if (dos) {
+            agregarFila(formulario, 2, "Jugador 2", campoJugador2);
+            filaNivel++;
+        }
+        agregarFila(formulario, filaNivel, "Nivel", comboNivel);
+        formulario.revalidate();
+        formulario.repaint();
+        if (isShowing()) {
+            pack();
+            setLocationRelativeTo(getOwner());
+        }
+    }
+
+    private void estilizarCampo(JTextField campo) {
+        campo.setFont(Tema.NORMAL);
+        campo.setForeground(Tema.TINTA);
+        campo.setBackground(Tema.PANEL);
+        campo.setCaretColor(Tema.ACENTO_OSCURO);
+        campo.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Tema.BORDE, 1, true),
+                BorderFactory.createEmptyBorder(7, 9, 7, 9)));
     }
 
     private void agregarFila(JPanel panel, int fila, String texto, java.awt.Component campo) {
