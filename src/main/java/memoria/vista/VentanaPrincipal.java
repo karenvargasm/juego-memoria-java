@@ -428,7 +428,9 @@ public class VentanaPrincipal extends JFrame {
         contenedorTablero.add(panelTablero, BorderLayout.CENTER);
         modeloHistorial.clear();
         pantallas.show(zonaCentral, PANTALLA_TABLERO);
+        panelLateral.setVisible(true);
         botonPista.setEnabled(true);
+        revalidate();
         contenedorTablero.revalidate();
         contenedorTablero.repaint();
         refrescar(partida);
@@ -441,22 +443,29 @@ public class VentanaPrincipal extends JFrame {
         }
         int restantes = partida.segundosRestantes();
         etiquetaTiempo.setText(Puntuacion.formatearTiempo(restantes));
-        etiquetaTiempo.setForeground(restantes <= 10 && !partida.estado().haTerminado() ? Tema.ERROR : Tema.TINTA);
+        etiquetaTiempo.setForeground(restantes <= 10 && !partida.estado().haTerminado()
+                ? Tema.ERROR
+                : Tema.TINTA);
         Nivel nivel = partida.nivel();
-        etiquetaNivel.setText("Nivel " + nivel.etiqueta() + " · tiempo restante");
-        etiquetaIntentos.setText("Intentos: " + partida.intentosTotales());
-        etiquetaPares.setText("Parejas: " + partida.paresEncontrados() + " / " + nivel.pares());
+        etiquetaNivel.setText("Nivel " + nivel.etiqueta());
+        etiquetaIntentos.setText(String.valueOf(partida.intentosTotales()));
+        etiquetaPares.setText(partida.paresEncontrados() + " / " + nivel.pares());
 
         panelJugadores.removeAll();
         Jugador actual = partida.jugadorActual();
         for (Jugador j : partida.jugadores()) {
             boolean esTurno = j == actual && !partida.estado().haTerminado();
-            JLabel etiqueta = new JLabel((esTurno ? "▶ " : "   ") + j.nombre() + " — " + j.pares()
+            JLabel etiqueta = new JLabel((esTurno ? "●  " : "○  ") + j.nombre() + "  ·  " + j.pares()
                     + (j.pares() == 1 ? " pareja" : " parejas"));
             etiqueta.setFont(esTurno ? Tema.NEGRITA : Tema.NORMAL);
-            etiqueta.setForeground(esTurno ? Tema.ACENTO_OSCURO : Tema.TINTA);
+            etiqueta.setForeground(esTurno ? Tema.ACENTO_OSCURO : Tema.TINTA_SUAVE);
+            etiqueta.setOpaque(true);
+            etiqueta.setBackground(esTurno ? Tema.ACENTO_CLARO : Tema.FONDO);
+            etiqueta.setBorder(BorderFactory.createEmptyBorder(8, 9, 8, 9));
             etiqueta.setAlignmentX(Component.LEFT_ALIGNMENT);
+            etiqueta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
             panelJugadores.add(etiqueta);
+            panelJugadores.add(Box.createVerticalStrut(5));
         }
         panelJugadores.setMaximumSize(new Dimension(Integer.MAX_VALUE, panelJugadores.getPreferredSize().height));
         panelJugadores.revalidate();
@@ -487,7 +496,10 @@ public class VentanaPrincipal extends JFrame {
     }
 
     public void setMensaje(String mensaje) {
-        barraEstado.setForeground(Tema.TINTA);
+        boolean mensajePista = mensaje.startsWith("Pista:")
+                || mensaje.startsWith("Aún no has visto ninguna pareja");
+        barraEstado.setForeground(mensajePista ? Tema.ACENTO_OSCURO : Tema.TINTA_SUAVE);
+        barraEstado.setBackground(mensajePista ? Tema.PISTA_FONDO : Tema.PANEL);
         barraEstado.setText(mensaje);
     }
 
