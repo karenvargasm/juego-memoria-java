@@ -152,7 +152,7 @@ se ignoran durante la carga y se contabilizan; los errores de lectura o escritur
 
 ## Informe y documentos
 
-- Informe final: [PDF](Informe_Juego_de_Memoria.pdf).
+- Informe final: [PDF](Informe_Juego_de_Memoria%20(3).pdf).
 - Diagramas en formato fuente: [`docs/diagramas/`](docs/diagramas/).
 
 ## Estructura del repositorio
